@@ -7,6 +7,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../core/i18n/app_strings.dart';
 import '../../../data/repositories/collection_repository.dart';
 
 /// Collection 收藏页：已解锁卡片网格，持久化在 shared_preferences。
@@ -15,6 +16,7 @@ class CollectionPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final s = AppStrings.of(context);
     final asyncState = ref.watch(collectionProvider);
     final hPadding = context.hPadding;
     final topSafe = MediaQuery.of(context).padding.top;
@@ -32,13 +34,13 @@ class CollectionPage extends ConsumerWidget {
               child: Row(
                 children: [
                   Text(
-                    'Collection',
+                    s.collection,
                     style: AppTypography.headlineMediumOnDark(color: Colors.white),
                   ),
                   const Spacer(),
                   asyncState.whenData((list) {
                     return Text(
-                      '${list.length} items',
+                      s.items(list.length),
                       style: AppTypography.bodyMedium(
                         color: AppColors.textMutedOnDark,
                       ),
@@ -74,6 +76,7 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Center(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: hPadding),
@@ -83,12 +86,12 @@ class _EmptyState extends StatelessWidget {
           const Icon(Icons.bookmark_border_rounded, size: 56, color: AppColors.slateBlue),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            'Nothing here yet',
+            s.nothingHere,
             style: AppTypography.titleLarge(color: Colors.white),
           ),
           const SizedBox(height: AppSpacing.sm),
           Text(
-            'Complete a challenge and your first discovery will land here.',
+            s.emptyCollectionBody,
             textAlign: TextAlign.center,
             style: AppTypography.bodyMedium(color: AppColors.textMutedOnDark),
           ),
@@ -104,9 +107,9 @@ class _EmptyState extends StatelessWidget {
                 ),
               ),
               onPressed: () => context.go('/discover'),
-              child: const Text(
-                'Discover something',
-                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+              child: Text(
+                s.discoverSomething,
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
               ),
             ),
           ),

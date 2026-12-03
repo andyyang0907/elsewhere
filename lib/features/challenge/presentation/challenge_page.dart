@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_spacing.dart';
+import '../../../core/i18n/app_strings.dart';
 import '../../../data/models/knowledge.dart';
 import '../../../data/repositories/collection_repository.dart';
 import '../../../data/repositories/knowledge_repository.dart';
@@ -30,6 +31,7 @@ class _ChallengePageState extends ConsumerState<ChallengePage> {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Scaffold(
       backgroundColor: AppColors.deepOcean,
       body: Stack(
@@ -154,7 +156,7 @@ class _ChallengePageState extends ConsumerState<ChallengePage> {
                           ? _next
                           : null,
                       child: Text(
-                        _isLast ? 'See Your Reward →' : 'Next',
+                        _isLast ? s.seeReward : s.next,
                         style: const TextStyle(
                           fontSize: 15, fontWeight: FontWeight.w700),
                       ),

@@ -8,6 +8,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../core/i18n/app_strings.dart';
 import '../../../data/repositories/knowledge_repository.dart';
 import '../../../data/repositories/collection_repository.dart';
 import '../../../data/models/knowledge.dart';
@@ -196,7 +197,7 @@ class _TitleBlock extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '${knowledge.domain.label} · ${knowledge.domain.sublabel} 001',
+          '${knowledge.domain.label} · ${AppStrings.of(context).minRead(knowledge.readingMinutes)} 001',
           style: AppTypography.labelMedium(color: AppColors.textSecondary),
         ),
         const SizedBox(height: 12),
@@ -246,7 +247,7 @@ class _DidYouKnowCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Did You Know?',
+                  AppStrings.of(context).didYouKnow,
                   style: AppTypography.bodyMedium(
                           color: AppColors.deepOcean)
                       .copyWith(
@@ -294,7 +295,7 @@ class _AskAboutEntry extends StatelessWidget {
                   color: AppColors.deepOcean, size: 18),
               const SizedBox(width: 8),
               Text(
-                'Ask About This',
+                AppStrings.of(context).askAboutThis,
                 style: AppTypography.bodyMedium(color: AppColors.deepOcean)
                     .copyWith(fontWeight: FontWeight.w600),
               ),
@@ -364,10 +365,11 @@ class _ChallengeButton extends StatelessWidget {
     required this.collected,
   });
 
-  String get _label {
-    if (challengeCompleted && collected) return 'Open Your Card →';
-    if (challengeCompleted) return 'See Your Reward →';
-    return 'Test Your Discovery →';
+  String _label(BuildContext context) {
+    final s = AppStrings.of(context);
+    if (challengeCompleted && collected) return s.openCard;
+    if (challengeCompleted) return s.seeReward;
+    return s.testDiscovery;
   }
 
   void _onTap(BuildContext context) {
@@ -399,7 +401,7 @@ class _ChallengeButton extends StatelessWidget {
             ),
             alignment: Alignment.center,
             child: Text(
-              _label,
+              _label(context),
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 15,

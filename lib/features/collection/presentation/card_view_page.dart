@@ -11,6 +11,7 @@ import 'package:share_plus/share_plus.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../core/i18n/app_strings.dart';
 import '../../../data/repositories/collection_repository.dart';
 import '../../../data/repositories/knowledge_repository.dart';
 import '../../reward/widgets/collection_card.dart';
@@ -31,6 +32,7 @@ class _CardViewPageState extends ConsumerState<CardViewPage> {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final entry = ref
         .watch(collectionProvider)
         .value
@@ -79,7 +81,7 @@ class _CardViewPageState extends ConsumerState<CardViewPage> {
                       ),
                       const Spacer(),
                       Text(
-                        'Your Collection',
+                        s.yourCollection,
                         style: AppTypography.caption(
                             color: AppColors.textMutedOnDark),
                       ),
@@ -122,7 +124,7 @@ class _CardViewPageState extends ConsumerState<CardViewPage> {
                             onPressed: _sharing ? null : _share,
                             icon: const Icon(Icons.share_rounded, size: 18),
                             label: Text(
-                              _sharing ? 'Preparing…' : 'Share this discovery',
+                              _sharing ? s.preparing : s.shareThisDiscovery,
                               style: const TextStyle(
                                   fontSize: 14, fontWeight: FontWeight.w700),
                             ),
@@ -141,6 +143,7 @@ class _CardViewPageState extends ConsumerState<CardViewPage> {
   }
 
   Future<void> _share() async {
+    final s = AppStrings.of(context);
     setState(() => _sharing = true);
     try {
       final knowledge = ref
@@ -163,14 +166,13 @@ class _CardViewPageState extends ConsumerState<CardViewPage> {
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path)],
-          text:
-              'I just explored "${knowledge.title}" on ELSEWHERE. #elsewhere',
+          text: s.shareTextOwn(knowledge.title),
         ),
       );
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Share failed: $e')),
+          SnackBar(content: Text('${s.shareFailed}: $e')),
         );
       }
     } finally {

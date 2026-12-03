@@ -1,9 +1,10 @@
 import '../models/knowledge.dart';
+import 'sample_data_extra.dart';
 
 /// 本地示例知识数据。
 /// 图片使用 Unsplash 固定图片 ID（可按 URL 溯源），并由 fit 参数裁剪到需要尺寸。
-/// 每篇文章 2–3 节、4–8 段，覆盖 12 个领域。
-const List<Knowledge> sampleKnowledge = [
+/// 核心 12 篇覆盖 12 个领域，扩展库再补 12 篇长文。
+const List<Knowledge> _coreKnowledge = [
   Knowledge(
     id: 'space-invisible-architecture',
     title: 'The Invisible Architecture of the Universe',
@@ -399,6 +400,13 @@ const List<Knowledge> sampleKnowledge = [
           'The promise is modest and durable: not a life without pain, but a life less ruled by fear of it.',
         ],
       ),
+      ArticleSection(
+        heading: 'The dichotomy in practice',
+        paragraphs: [
+          'Epictetus, a former slave, taught that an insult only wounds if you accept the judgment behind it. The practice is to separate the event from the story you tell about it — not to suppress emotion, but to examine it before acting.',
+          'Modern research on cognitive reappraisal echoes this: changing how you interpret a situation changes its emotional force. The Stoics arrived at the technique through philosophy rather than experiments, but the mechanism looks familiar.',
+        ],
+      ),
     ],
     challenges: [
       ChallengeQuestion(
@@ -449,6 +457,13 @@ const List<Knowledge> sampleKnowledge = [
           'Eyewitness testimony is the classic case. Studies of wrongful convictions have found that mistaken eyewitness identification contributed to a large share of cases later overturned by DNA evidence. The witness was not lying. They were reconstructing, under stress, with suggestive cues.',
           'In the lab, researchers can implant memories of events that never happened — being lost in a mall as a child, taking a hot air balloon ride — by combining plausible details with social pressure. Many participants later recall the event with sensory detail and emotional weight.',
           'The lesson is not that memory is useless. It is that memory is a skill for surviving the present, not a court record of the past. Treating it as evidence requires humility, corroboration, and an awareness of how easily the story can be rewritten.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'The stories we tell',
+        paragraphs: [
+          'Because memory is reconstructed, the story you tell about your past becomes part of the process. Repeating a version makes it more fluent, and fluency feels like truth.',
+          'Therapists and courts both have to work with this. A confident memory is not the same as an accurate one, and a vivid one is not the same as a complete one.',
         ],
       ),
     ],
@@ -503,6 +518,13 @@ const List<Knowledge> sampleKnowledge = [
           'The result is a network that no one owns and everyone depends on. It is remarkably resilient and remarkably difficult to govern, for exactly the same reason: the design that made it survive also made it hard to control.',
         ],
       ),
+      ArticleSection(
+        heading: 'The network we chose',
+        paragraphs: [
+          'The internet\'s shape was not inevitable. It reflects a set of choices: open protocols, best-effort delivery, and no central owner. Other, more controlled networks existed and lost.',
+          'Those choices produced both freedom and fragility. Spam, surveillance, and misinformation travel on the same open rails as everything else, which is the price of a system anyone can join.',
+        ],
+      ),
     ],
     challenges: [
       ChallengeQuestion(
@@ -555,6 +577,13 @@ const List<Knowledge> sampleKnowledge = [
           'When a piano sounds "right" to you, you are hearing a mathematical negotiation — one that prioritizes flexibility over purity, and made modern harmony possible.',
         ],
       ),
+      ArticleSection(
+        heading: 'Why we still tune this way',
+        paragraphs: [
+          'Equal temperament won because it made modulation easy. A composer could move to any key without retuning, and the piano could become a universal instrument.',
+          'Some ensembles still choose purity over flexibility: string quartets adjust intonation by ear, and early-music groups return to older temperaments. The compromise is a choice, not a law.',
+        ],
+      ),
     ],
     challenges: [
       ChallengeQuestion(
@@ -600,6 +629,13 @@ const List<Knowledge> sampleKnowledge = [
           'Gothic cathedrals were built without structural calculus, using rules of thumb passed between workshops. Mistakes were common and sometimes catastrophic: Beauvais Cathedral\'s vault collapsed in 1284, and its tower later fell. The style was an empirical experiment conducted at enormous scale.',
           'The flying buttress is often described as a medieval invention, but its logic is modern: separate the structural system from the enclosure. Steel frames and glass curtain walls in the twentieth century repeat the same move — let the skeleton carry the load, let the skin do something else.',
           'Stand inside Chartres or Sainte-Chapelle and the effect is still overwhelming: not darkness and shelter, but a structure that seems to have given up its mass in order to hold light.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'Light as theology',
+        paragraphs: [
+          'Medieval thinkers described God as light. Stained glass was not decoration but argument: coloured light entering a dark space was a physical image of the divine reaching the world.',
+          'The builders could not calculate stress, but they could read failure. Every standing cathedral is a record of experiments that worked, and of the ones that did not.',
         ],
       ),
     ],
@@ -654,6 +690,13 @@ const List<Knowledge> sampleKnowledge = [
           'There is a strange asymmetry in how we remember this. The discovery is famous; the daily practice of keeping someone safely unconscious for hours is almost invisible. Yet every modern operation depends on it.',
         ],
       ),
+      ArticleSection(
+        heading: 'The invisible specialty',
+        paragraphs: [
+          'Modern anesthesia is a continuous act of balancing: too little awareness is inhumane, too much is dangerous. An anesthesiologist watches breathing, blood pressure, and brain activity in real time.',
+          'The discovery is remembered as a single day in 1846. The safety is the result of a century and a half of systems, training, and monitoring.',
+        ],
+      ),
     ],
     challenges: [
       ChallengeQuestion(
@@ -679,3 +722,9 @@ const List<Knowledge> sampleKnowledge = [
     ],
   ),
 ];
+
+/// 完整知识库：核心 12 篇 + 扩展 12 篇，共 24 篇。
+final List<Knowledge> sampleKnowledge = List<Knowledge>.unmodifiable([
+  ..._coreKnowledge,
+  ...extraKnowledge,
+]);

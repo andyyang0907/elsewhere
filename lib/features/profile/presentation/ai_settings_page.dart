@@ -7,6 +7,7 @@ import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../core/config/ai_settings.dart';
+import '../../../core/i18n/app_strings.dart';
 import '../../../data/repositories/ai_settings_repository.dart';
 
 /// AI Settings：Base URL / API Key / Model ID，与 ai_studio 相同的留接口方式。
@@ -36,6 +37,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final asyncSettings = ref.watch(aiSettingsProvider);
     asyncSettings.whenData((s) {
       if (_initialized) return;
@@ -49,7 +51,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
       backgroundColor: AppColors.deepOcean,
       appBar: AppBar(
         backgroundColor: AppColors.deepOcean,
-        title: Text('AI Services', style: AppTypography.titleLarge(color: Colors.white)),
+        title: Text(s.aiServices, style: AppTypography.titleLarge(color: Colors.white)),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20),
           onPressed: () => context.pop(),
@@ -59,33 +61,32 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
           Text(
-            '接口',
+            s.aiSectionApi,
             style: AppTypography.labelMedium(color: AppColors.textMutedOnDark)
                 .copyWith(letterSpacing: 2),
           ),
           const SizedBox(height: 8),
           Text(
-            '地址和模型已经填好，只需要填上你自己的 API Key。'
-            '密钥只保存在这台手机上，不会上传到任何地方。',
+            s.aiIntro,
             style: AppTypography.bodyMedium(color: AppColors.textMutedOnDark),
           ),
           const SizedBox(height: 16),
           _field(
             controller: _baseUrl,
-            label: 'Base URL',
+            label: s.baseUrl,
             hint: 'https://example.com/v1',
-            helper: '接口基础地址：去哪里调用模型',
+            helper: '',
             keyboard: TextInputType.url,
             onReset: () => _baseUrl.text = AiSettings.kDefaultBaseUrl,
           ),
           _field(
             controller: _apiKey,
-            label: 'API Key',
-            hint: '填你的 API Key',
-            helper: '身份凭证：调用模型时要带上的那串字符',
+            label: s.apiKey,
+            hint: s.apiKey,
+            helper: '',
             obscure: !_showKey,
             trailing: IconButton(
-              tooltip: _showKey ? '隐藏密钥' : '显示密钥',
+              tooltip: _showKey ? s.hideKey : s.showKey,
               icon: Icon(
                 _showKey ? Icons.visibility_off_outlined : Icons.visibility_outlined,
                 color: AppColors.textMutedOnDark,
@@ -95,21 +96,21 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
           ),
           const SizedBox(height: AppSpacing.lg),
           Text(
-            '模型',
+            s.aiSectionModel,
             style: AppTypography.labelMedium(color: AppColors.textMutedOnDark)
                 .copyWith(letterSpacing: 2),
           ),
           const SizedBox(height: 8),
           Text(
-            'Ask About This 使用的模型 ID，需要支持对话。',
+            s.aiModelDesc,
             style: AppTypography.bodyMedium(color: AppColors.textMutedOnDark),
           ),
           const SizedBox(height: 16),
           _field(
             controller: _model,
-            label: 'Model ID',
-            hint: '例如 gemini-3.5-flash',
-            helper: '决定用哪个模型回答问题',
+            label: s.modelId,
+            hint: 'gemini-3.5-flash',
+            helper: '',
             onReset: () => _model.text = AiSettings.kDefaultModel,
           ),
           const SizedBox(height: AppSpacing.xl),
@@ -125,14 +126,14 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
               ),
               onPressed: _saving ? null : _save,
               child: Text(
-                _saving ? '保存中…' : '保存',
+                _saving ? s.saving : s.save,
                 style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
               ),
             ),
           ),
           const SizedBox(height: 16),
           Text(
-            '把 App 发给别人时，密钥这一栏是空的，对方填自己的即可。',
+            s.aiFooter,
             style: AppTypography.caption(color: AppColors.textMutedOnDark)
                 .copyWith(fontSize: 13, height: 1.5),
           ),
@@ -152,7 +153,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
     if (!mounted) return;
     setState(() => _saving = false);
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('已保存')),
+      SnackBar(content: Text(AppStrings.of(context).saved)),
     );
   }
 
@@ -196,7 +197,7 @@ class _AiSettingsPageState extends ConsumerState<AiSettingsPage> {
                 children: [
                   if (onReset != null)
                     IconButton(
-                      tooltip: '恢复默认',
+                      tooltip: AppStrings.of(context).resetDefault,
                       icon: const Icon(Icons.restore_rounded,
                           size: 18, color: AppColors.textMutedOnDark),
                       onPressed: onReset,

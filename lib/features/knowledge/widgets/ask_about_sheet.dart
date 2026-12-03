@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../core/i18n/app_strings.dart';
 import '../../../core/services/ai_client.dart';
 import '../../../data/models/knowledge.dart';
 import '../../../data/repositories/ai_settings_repository.dart';
@@ -42,6 +43,7 @@ class _AskAboutSheetState extends ConsumerState<AskAboutSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final settings = ref.watch(aiSettingsProvider).value;
     final ready = settings?.isReady ?? false;
     final bottom = MediaQuery.of(context).viewInsets.bottom;
@@ -73,7 +75,7 @@ class _AskAboutSheetState extends ConsumerState<AskAboutSheet> {
               const Icon(Icons.auto_awesome, color: AppColors.iceBlue, size: 20),
               const SizedBox(width: 8),
               Text(
-                'Ask About This',
+                s.askAboutThis,
                 style: AppTypography.titleLarge(color: Colors.white),
               ),
             ],
@@ -94,7 +96,7 @@ class _AskAboutSheetState extends ConsumerState<AskAboutSheet> {
                 borderRadius: BorderRadius.circular(AppRadius.medium),
               ),
               child: Text(
-                '还没有配置 AI 接口。请先到 AI Settings 填上 Base URL、API Key 和 Model ID。',
+                s.askNotConfigured,
                 style: AppTypography.bodyMedium(color: AppColors.textMutedOnDark),
               ),
             ),
@@ -114,7 +116,7 @@ class _AskAboutSheetState extends ConsumerState<AskAboutSheet> {
                   Navigator.of(context).pop();
                   context.push('/ai-settings');
                 },
-                child: const Text('打开 AI Settings'),
+                child: Text(s.openAiSettings),
               ),
             ),
           ] else ...[
@@ -149,7 +151,7 @@ class _AskAboutSheetState extends ConsumerState<AskAboutSheet> {
               textInputAction: TextInputAction.send,
               onSubmitted: (_) => _send(),
               decoration: InputDecoration(
-                hintText: '问一个关于这篇文章的问题…',
+                hintText: s.askHint,
                 hintStyle: const TextStyle(color: Colors.white38),
                 filled: true,
                 fillColor: Colors.white.withValues(alpha: 0.08),
@@ -164,7 +166,7 @@ class _AskAboutSheetState extends ConsumerState<AskAboutSheet> {
               children: [
                 Expanded(
                   child: Text(
-                    '由 ${settings!.model} 回答',
+                    s.answeredBy(settings!.model),
                     style: AppTypography.caption(color: AppColors.textMutedOnDark),
                   ),
                 ),
@@ -185,7 +187,7 @@ class _AskAboutSheetState extends ConsumerState<AskAboutSheet> {
                             height: 18,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const Text('Ask'),
+                        : Text(s.ask),
                   ),
                 ),
               ],
@@ -220,7 +222,7 @@ class _AskAboutSheetState extends ConsumerState<AskAboutSheet> {
       setState(() => _error = e.message);
     } catch (e) {
       if (!mounted) return;
-      setState(() => _error = '请求失败：$e');
+      setState(() => _error = '$e');
     } finally {
       client.dispose();
       if (mounted) setState(() => _loading = false);

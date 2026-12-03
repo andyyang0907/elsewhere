@@ -49,6 +49,23 @@ class Knowledge {
     required this.didYouKnow,
     required this.challenges,
   });
+
+  /// 正文总词数，用来估算阅读时长。
+  int get wordCount {
+    var count = 0;
+    for (final section in body) {
+      for (final paragraph in section.paragraphs) {
+        count += paragraph
+            .split(RegExp(r'\s+'))
+            .where((word) => word.isNotEmpty)
+            .length;
+      }
+    }
+    return count;
+  }
+
+  /// 按每分钟 200 词估算，最少 1 分钟。
+  int get readingMinutes => ((wordCount / 200).ceil()).clamp(1, 99).toInt();
 }
 
 /// 挑战题。

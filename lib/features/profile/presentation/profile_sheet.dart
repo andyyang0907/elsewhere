@@ -6,6 +6,9 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../core/i18n/app_language.dart';
+import '../../../core/i18n/app_strings.dart';
+import '../../../core/i18n/language_controller.dart';
 import '../../../data/repositories/collection_repository.dart';
 
 /// 轻量的个人信息面板：从 Discover 右上角头像打开。
@@ -24,6 +27,8 @@ class ProfileSheet extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final s = AppStrings.of(context);
+    final language = ref.watch(languageProvider);
     final entries = ref.watch(collectionProvider).value ?? const [];
     final domains = entries.map((e) => e.domainLabel).toSet().length;
     final safe = MediaQuery.of(context).padding.bottom;
@@ -69,7 +74,7 @@ class ProfileSheet extends ConsumerWidget {
                       style: AppTypography.headlineMediumOnDark(
                           color: Colors.white)),
                   const SizedBox(height: 4),
-                  Text('Curious, always.',
+                  Text(s.tagline,
                       style: AppTypography.bodyMedium(
                           color: AppColors.textMutedOnDark)),
                 ],
@@ -85,20 +90,27 @@ class ProfileSheet extends ConsumerWidget {
             ),
             child: Row(
               children: [
-                _Stat(number: '${entries.length}', label: 'Cards'),
+                _Stat(number: '${entries.length}', label: s.cards),
                 Container(
                     width: 1,
                     height: 34,
                     color: Colors.white.withValues(alpha: 0.15)),
-                _Stat(number: '$domains', label: 'Domains'),
+                _Stat(number: '$domains', label: s.domains),
               ],
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
           _Row(
+            icon: Icons.translate_rounded,
+            label: s.language,
+            value: language.nativeName,
+            onTap: () => _showLanguagePicker(context, ref),
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          _Row(
             icon: Icons.auto_awesome,
-            label: 'AI Services',
-            value: 'API Settings',
+            label: s.aiServices,
+            value: s.apiSettings,
             onTap: () {
               Navigator.of(context).pop();
               context.push('/ai-settings');
@@ -107,19 +119,92 @@ class ProfileSheet extends ConsumerWidget {
           const SizedBox(height: AppSpacing.xs),
           _Row(
             icon: Icons.info_outline,
-            label: 'About ELSEWHERE',
+            label: s.aboutElsewhere,
             onTap: () => showAboutDialog(
               context: context,
               applicationName: 'ELSEWHERE',
               applicationVersion: 'Prototype 0.1',
-              applicationLegalese: 'Look beyond. There is more to discover.',
+              applicationLegalese: s.tagline,
             ),
           ),
           const SizedBox(height: AppSpacing.lg),
-          Text('ELSEWHERE · Prototype v0.1',
+          Text(s.prototype,
               style: AppTypography.caption(color: AppColors.textMutedOnDark)),
         ],
       ),
+    );
+  }
+
+  Future<void> _showLanguagePicker(BuildContext context, WidgetRef ref) {
+    final current = ref.read(languageProvider);
+    return showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.deepOcean,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) {
+        final st = AppStrings.of(sheetContext);
+        return SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.of(sheetContext).size.height * 0.75,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(st.languageTitle,
+                          style: AppTypography.titleLarge(color: Colors.white)),
+                      const SizedBox(height: 4),
+                      Text(
+                        st.languageSubtitle,
+                        style: AppTypography.caption(
+                            color: AppColors.textMutedOnDark),
+                      ),
+                    ],
+                  ),
+                ),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: AppLanguage.values.map((lang) {
+                      final selected = lang == current;
+                      return ListTile(
+                        title: Text(
+                          lang.nativeName,
+                          style: TextStyle(
+                            color: selected ? AppColors.iceBlue : Colors.white,
+                            fontWeight:
+                                selected ? FontWeight.w700 : FontWeight.w400,
+                          ),
+                        ),
+                        trailing: selected
+                            ? const Icon(Icons.check_rounded,
+                                color: AppColors.iceBlue, size: 20)
+                            : null,
+                        onTap: () async {
+                          await ref
+                              .read(languageProvider.notifier)
+                              .setLanguage(lang);
+                          if (sheetContext.mounted) {
+                            Navigator.of(sheetContext).pop();
+                          }
+                        },
+                      );
+                    }).toList(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

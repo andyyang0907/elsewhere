@@ -12,6 +12,7 @@ import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../core/i18n/app_strings.dart';
 import '../../../data/models/knowledge.dart';
 import '../../../data/repositories/collection_repository.dart';
 import '../../../data/repositories/knowledge_repository.dart';
@@ -67,6 +68,7 @@ class _RewardPageState extends ConsumerState<RewardPage>
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     final w = MediaQuery.of(context).size.width;
     final cardWidth = (w * 0.84).clamp(280.0, 340.0);
     final cardHeight = cardWidth * (4 / 3); // 3:4
@@ -105,7 +107,7 @@ class _RewardPageState extends ConsumerState<RewardPage>
                     child: Column(
                       children: [
                         Text(
-                          'DISCOVERY UNLOCKED',
+                          s.discoveryUnlocked,
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 18,
@@ -115,7 +117,7 @@ class _RewardPageState extends ConsumerState<RewardPage>
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'A new world of knowledge awaits.',
+                          s.rewardSubtitle,
                           style: AppTypography.bodyMedium(
                             color: AppColors.textMutedOnDark,
                           ),
@@ -154,7 +156,7 @@ class _RewardPageState extends ConsumerState<RewardPage>
                   child: Row(
                     children: [
                       _ActionButton(
-                        label: _collected ? 'Collected' : 'Collect',
+                        label: _collected ? s.collected : s.collect,
                         icon: _collected
                             ? Icons.bookmark
                             : Icons.bookmark_border_rounded,
@@ -163,7 +165,7 @@ class _RewardPageState extends ConsumerState<RewardPage>
                       ),
                       const SizedBox(width: AppSpacing.sm),
                       _ActionButton(
-                        label: _sharing ? 'Generating…' : 'Share',
+                        label: _sharing ? s.generating : s.share,
                         icon: Icons.share_rounded,
                         onTap: _sharing ? null : _handleShare,
                       ),
@@ -182,8 +184,8 @@ class _RewardPageState extends ConsumerState<RewardPage>
                           ),
                           onPressed: _handleContinue,
                           icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                          label: const Text(
-                            'Continue',
+                          label: Text(
+                            s.continueLabel,
                             style: TextStyle(
                                 fontSize: 14, fontWeight: FontWeight.w700),
                           ),
@@ -207,27 +209,28 @@ class _RewardPageState extends ConsumerState<RewardPage>
     setState(() => _collected = true);
     if (!added) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Already in your Collection')),
+        SnackBar(
+            content: Text(AppStrings.of(context).alreadyCollected)),
       );
     }
   }
 
   Future<void> _handleShare() async {
     if (_sharing) return;
+    final s = AppStrings.of(context);
     setState(() => _sharing = true);
     try {
       final imagePath = await _exportCardImage();
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(imagePath)],
-          text:
-              '${_knowledge.title} — explored in ELSEWHERE. #elsewhere #knowledge',
+          text: s.shareText(_knowledge.title),
         ),
       );
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Share failed: $e')),
+          SnackBar(content: Text('${s.shareFailed}: $e')),
         );
       }
     } finally {

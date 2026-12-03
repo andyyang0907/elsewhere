@@ -8,6 +8,7 @@ import '../../../app/theme/app_breakpoints.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../core/i18n/app_strings.dart';
 import '../../../data/models/knowledge.dart';
 import '../../../data/repositories/knowledge_repository.dart';
 import '../../../features/profile/presentation/profile_sheet.dart';
@@ -26,19 +27,21 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
   late final ScrollController _scrollController;
   late final List<Knowledge> _pool;
 
-  final List<Knowledge> _feed = [];
-  List<Knowledge> _heroList = [];
+  /// 主视觉最多展示 6 篇，其余进入下方信息流。
+  static const int _heroCount = 6;
+
+  List<Knowledge> _heroList = const [];
+  List<Knowledge> _feed = const [];
   int _seed = 7;
   int _heroIndex = 0;
-  bool _loadingMore = false;
 
   @override
   void initState() {
     super.initState();
     _pool = ref.read(knowledgeListProvider);
     _pageController = PageController(viewportFraction: 0.92);
-    _scrollController = ScrollController()..addListener(_onScroll);
-    _resetFeed();
+    _scrollController = ScrollController();
+    _buildFeed(_seed);
   }
 
   @override
@@ -48,50 +51,31 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
     super.dispose();
   }
 
-  void _resetFeed() {
-    _heroList = _shuffledBatch(_seed);
-    _feed
-      ..clear()
-      ..addAll(_shuffledBatch(_seed + 3));
-  }
-
-  List<Knowledge> _shuffledBatch(int seed) {
-    final list = List<Knowledge>.from(_pool);
-    list.shuffle(Random(seed));
-    return list;
-  }
-
-  void _onScroll() {
-    if (!_scrollController.hasClients) return;
-    final position = _scrollController.position;
-    if (position.pixels >= position.maxScrollExtent - 600) {
-      _loadMore();
-    }
-  }
-
-  Future<void> _loadMore() async {
-    if (_loadingMore) return;
-    setState(() => _loadingMore = true);
-    await Future<void>.delayed(const Duration(milliseconds: 350));
-    if (!mounted) return;
-    final next = _shuffledBatch(_seed + _feed.length + 1);
-    // 避免与当前最后一条重复
-    if (next.first.id == _feed.last.id && next.length > 1) {
-      next.add(next.removeAt(0));
-    }
-    setState(() {
-      _feed.addAll(next);
-      _loadingMore = false;
-    });
+  /// 用同一个 seed 洗牌整个池子：
+  /// 前 6 篇进主视觉，其余进下方信息流 —— 两边绝不重复。
+  void _buildFeed(int seed) {
+    final shuffled = List<Knowledge>.from(_pool)..shuffle(Random(seed));
+    _heroList = shuffled.take(_heroCount).toList(growable: false);
+    _feed = shuffled.skip(_heroCount).toList(growable: false);
+    _heroIndex = 0;
   }
 
   Future<void> _refresh() async {
-    // 每次下拉换一组顺序，保证内容不一样
-    _seed = DateTime.now().microsecondsSinceEpoch % 100003;
+    // 每次下拉重新洗牌，并保证主视觉第一张和上次不同。
+    var nextSeed = DateTime.now().microsecondsSinceEpoch % 100003;
+    if (_pool.length > 1) {
+      for (var i = 0; i < 24; i++) {
+        final candidate = List<Knowledge>.from(_pool)
+          ..shuffle(Random(nextSeed));
+        if (candidate.first.id != _heroList.first.id) break;
+        nextSeed = (nextSeed + 1) % 100003;
+      }
+    }
     if (_pageController.hasClients) _pageController.jumpToPage(0);
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
     setState(() {
-      _heroIndex = 0;
-      _resetFeed();
+      _seed = nextSeed;
+      _buildFeed(_seed);
     });
     await Future<void>.delayed(const Duration(milliseconds: 450));
   }
@@ -100,6 +84,7 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
   Widget build(BuildContext context) {
     final hPadding = context.hPadding;
     final topSafe = MediaQuery.of(context).padding.top;
+    final s = AppStrings.of(context);
 
     return ColoredBox(
       color: AppColors.deepOcean,
@@ -160,7 +145,7 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                         child: Align(
                           alignment: Alignment.centerRight,
                           child: Text(
-                            '${_heroIndex + 1} / ${_pool.length}',
+                            '${_heroIndex + 1} / ${_heroList.length}',
                             style: AppTypography.caption(
                               color: AppColors.textMutedOnDark,
                             ),
@@ -175,7 +160,7 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                   return Padding(
                     padding: EdgeInsets.symmetric(horizontal: hPadding),
                     child: Text(
-                      'More to explore',
+                      s.moreToExplore,
                       style: AppTypography.titleLarge(color: Colors.white),
                     ),
                   );
@@ -188,19 +173,7 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                     child: _FeedTile(knowledge: _feed[feedIndex]),
                   );
                 }
-                return const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 28),
-                  child: Center(
-                    child: SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: AppColors.iceBlue,
-                      ),
-                    ),
-                  ),
-                );
+                return _FeedEndCard(onRefresh: _refresh);
               },
             ),
           ),
@@ -263,16 +236,17 @@ class _Greeting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Look beyond.',
+          s.greetingTitle,
           style: AppTypography.displayLargeOnDark(color: Colors.white),
         ),
         const SizedBox(height: 8),
         Text(
-          'There is more to discover today.',
+          s.greetingSubtitle,
           style: AppTypography.bodyMedium(color: AppColors.textMutedOnDark),
         ),
       ],
@@ -289,6 +263,7 @@ class _FeaturedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: hPadding * 0.25),
       child: GestureDetector(
@@ -328,7 +303,7 @@ class _FeaturedCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        knowledge.domain.label,
+                        '${knowledge.domain.label}  ·  ${s.minRead(knowledge.readingMinutes)}',
                         style: AppTypography.labelMedium(
                           color: AppColors.iceBlue,
                         ).copyWith(letterSpacing: 1.5),
@@ -390,7 +365,7 @@ class _ExploreButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'Explore',
+                AppStrings.of(context).explore,
                 style: AppTypography.labelMedium(color: AppColors.textPrimary)
                     .copyWith(fontSize: 15),
               ),
@@ -413,6 +388,7 @@ class _FeedTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -475,7 +451,7 @@ class _FeedTile extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            'Explore',
+                            s.minRead(knowledge.readingMinutes),
                             style: AppTypography.caption(
                               color: Colors.white.withValues(alpha: 0.75),
                             ),
@@ -495,6 +471,56 @@ class _FeedTile extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+// ── 看完提示 ───────────────────────────────────────────────────────────
+
+class _FeedEndCard extends StatelessWidget {
+  final Future<void> Function() onRefresh;
+  const _FeedEndCard({required this.onRefresh});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppStrings.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 24, 24, 40),
+      child: Column(
+        children: [
+          const Icon(Icons.explore_off_rounded,
+              color: AppColors.iceBlue, size: 32),
+          const SizedBox(height: 12),
+          Text(
+            s.feedEndTitle,
+            textAlign: TextAlign.center,
+            style: AppTypography.titleLarge(color: Colors.white),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            s.feedEndBody,
+            textAlign: TextAlign.center,
+            style: AppTypography.bodyMedium(color: AppColors.textMutedOnDark),
+          ),
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            onPressed: onRefresh,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.white,
+              side: BorderSide(
+                color: AppColors.iceBlue.withValues(alpha: 0.5),
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(22),
+              ),
+              padding:
+                  const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+            ),
+            icon: const Icon(Icons.refresh_rounded, size: 18),
+            label: Text(s.refresh),
+          ),
+        ],
       ),
     );
   }

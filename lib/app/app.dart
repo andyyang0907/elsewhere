@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../app/theme/app_colors.dart';
 import '../app/theme/app_typography.dart';
+import '../core/i18n/app_strings.dart';
 
 /// 底部两栏导航：Discover / Collection。
 /// 产品先做核心闭环，不堆砌空 Tab。
@@ -30,9 +31,10 @@ class _BottomNav extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bottomSafe = MediaQuery.of(context).padding.bottom;
-    const items = [
-      _NavItem(label: 'Discover', icon: Icons.explore_rounded),
-      _NavItem(label: 'Collection', icon: Icons.bookmark_rounded),
+    final s = AppStrings.of(context);
+    final items = [
+      _NavItem(label: s.discover, icon: Icons.explore_rounded),
+      _NavItem(label: s.collection, icon: Icons.bookmark_rounded),
     ];
     return Container(
       color: AppColors.deepOcean,
