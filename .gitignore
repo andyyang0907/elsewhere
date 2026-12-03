@@ -23,3 +23,7 @@ analysis_options.user.yaml
 # Misc
 *.log
 .DS_Store
+
+# 原始截图（已整理进 screenshots/）
+/iPhone 截图/
+/andriod 截图/
