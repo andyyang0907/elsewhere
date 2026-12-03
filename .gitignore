@@ -1,0 +1,25 @@
+# Flutter
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+build/
+*_android.manifest
+analysis_options.user.yaml
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Platform
+.ios/Flutter/Flutter.podspec
+.ios/Pods/
+.android/gradlew
+.android/local.properties
+.android/.gradle/
+.android/**/*.keystore
+
+# Misc
+*.log
+.DS_Store
