@@ -15,6 +15,7 @@ import '../../../app/theme/app_typography.dart';
 import '../../../data/models/knowledge.dart';
 import '../../../data/repositories/collection_repository.dart';
 import '../../../data/repositories/knowledge_repository.dart';
+import '../widgets/collection_card.dart';
 
 /// Reward 奖励页：解锁动画 + 3:4 收藏卡片（离屏可生成 PNG）+ Collect / Share / Continue。
 class RewardPage extends ConsumerStatefulWidget {
@@ -134,11 +135,16 @@ class _RewardPageState extends ConsumerState<RewardPage>
                       child: child,
                     ),
                   ),
-                  child: _CollectionCard(
+                  child: RepaintBoundary(
                     key: _cardKey,
-                    knowledge: _knowledge,
-                    width: cardWidth,
-                    height: cardHeight,
+                    child: CollectionCard(
+                      imageUrl: _knowledge.coverImageUrl,
+                      domainLabel: _knowledge.domain.label,
+                      domainSublabel: _knowledge.domain.sublabel,
+                      title: _knowledge.title,
+                      width: cardWidth,
+                      height: cardHeight,
+                    ),
                   ),
                 ),
                 const Spacer(),
@@ -373,145 +379,6 @@ class _StarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
-}
-
-// ── 收藏卡片（RepaintBoundary 包裹，支持真实导出） ─────────────────────
-
-class _CollectionCard extends StatelessWidget {
-  final Knowledge knowledge;
-  final double width;
-  final double height;
-  const _CollectionCard({
-    super.key,
-    required this.knowledge,
-    required this.width,
-    required this.height,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return RepaintBoundary(
-      child: Container(
-        width: width,
-        height: height,
-        padding: const EdgeInsets.all(20),
-        decoration: BoxDecoration(
-          color: AppColors.deepOcean,
-          borderRadius: BorderRadius.circular(20),
-          border: Border.all(
-            color: AppColors.iceBlue.withValues(alpha: 0.45),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withValues(alpha: 0.5),
-              blurRadius: 28,
-              offset: const Offset(0, 14),
-            ),
-          ],
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // 顶部：ELSEWHERE + 编号
-            Row(
-              children: [
-                const Text(
-                  'ELSEWHERE',
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 2.5,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  '001',
-                  style: const TextStyle(
-                    color: AppColors.iceBlue,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            // 主题图片
-            Expanded(
-              flex: 5,
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(AppRadius.medium),
-                child: Image.network(
-                  knowledge.coverImageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Container(
-                    color: AppColors.slateBlue,
-                    child: const Icon(Icons.image,
-                        color: Colors.white24, size: 48),
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(height: 14),
-            // 领域 + 标题
-            Text(
-              '${knowledge.domain.label} · ${knowledge.domain.sublabel}',
-              style: const TextStyle(
-                color: AppColors.iceBlue,
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                letterSpacing: 1.6,
-              ),
-            ),
-            const SizedBox(height: 6),
-            Text(
-              knowledge.title,
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                height: 1.25,
-              ),
-            ),
-            const SizedBox(height: 10),
-            // 底部：EXPLORED + NO.
-            Row(
-              children: [
-                Text(
-                  'EXPLORED ${_todayDate()}',
-                  style: const TextStyle(
-                    color: AppColors.textMutedOnDark,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 1.2,
-                  ),
-                ),
-                const Spacer(),
-                Text(
-                  'NO. 01',
-                  style: const TextStyle(
-                    color: AppColors.textMutedOnDark,
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.2,
-                  ),
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  String _todayDate() {
-    final d = DateTime.now();
-    final m = d.month.toString().padLeft(2, '0');
-    final day = d.day.toString().padLeft(2, '0');
-    return '${d.year}.$m.$day';
-  }
 }
 
 // ── Collect / Share 小按钮 ──────────────────────────────────────────────

@@ -8,6 +8,7 @@ import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../data/repositories/knowledge_repository.dart';
+import '../../../features/profile/presentation/profile_sheet.dart';
 import '../../../data/models/knowledge.dart';
 
 /// Discover 首页：深海蓝沉浸式背景 + 主视觉卡片 + More to Explore 横向列表。
@@ -95,20 +96,10 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: hPadding),
                   child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         'More to explore',
                         style: AppTypography.titleLarge(color: Colors.white),
-                      ),
-                      GestureDetector(
-                        onTap: () => context.push('/explore'),
-                        child: Text(
-                          'See all →',
-                          style: AppTypography.labelMedium(
-                            color: AppColors.textMutedOnDark,
-                          ),
-                        ),
                       ),
                     ],
                   ),
@@ -170,20 +161,23 @@ class _Header extends StatelessWidget {
               ),
             ),
             const Spacer(),
-            Container(
-              width: 36,
-              height: 36,
-              decoration: BoxDecoration(
-                color: AppColors.slateBlue,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.iceBlue.withValues(alpha: 0.35),
+            GestureDetector(
+              onTap: () => ProfileSheet.show(context),
+              child: Container(
+                width: 36,
+                height: 36,
+                decoration: BoxDecoration(
+                  color: AppColors.slateBlue,
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: AppColors.iceBlue.withValues(alpha: 0.35),
+                  ),
                 ),
-              ),
-              child: const Icon(
-                Icons.person,
-                color: Colors.white,
-                size: 22,
+                child: const Icon(
+                  Icons.person,
+                  color: Colors.white,
+                  size: 22,
+                ),
               ),
             ),
           ],

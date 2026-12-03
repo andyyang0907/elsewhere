@@ -74,10 +74,11 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: hPadding),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+    return Center(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: hPadding),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
         children: [
           const Icon(Icons.bookmark_border_rounded, size: 56, color: AppColors.slateBlue),
           const SizedBox(height: AppSpacing.lg),
@@ -91,7 +92,26 @@ class _EmptyState extends StatelessWidget {
             textAlign: TextAlign.center,
             style: AppTypography.bodyMedium(color: AppColors.textMutedOnDark),
           ),
+          const SizedBox(height: AppSpacing.xl),
+          SizedBox(
+            height: 48,
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: AppColors.deepOcean,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
+                ),
+              ),
+              onPressed: () => context.go('/discover'),
+              child: const Text(
+                'Discover something',
+                style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+              ),
+            ),
+          ),
         ],
+      ),
       ),
     );
   }
@@ -128,7 +148,7 @@ class _CollectionGridCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: () => context.push('/reward/${entry.knowledgeId}'),
+      onTap: () => context.push('/card/${entry.knowledgeId}'),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(AppRadius.card),

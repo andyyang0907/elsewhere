@@ -12,6 +12,14 @@ enum KnowledgeDomain {
   const KnowledgeDomain(this.label, this.sublabel);
 }
 
+/// 文章的一节：可选小标题 + 若干段落。
+class ArticleSection {
+  final String? heading;
+  final List<String> paragraphs;
+
+  const ArticleSection({this.heading, required this.paragraphs});
+}
+
 /// 知识文章的数据模型。
 class Knowledge {
   final String id;
@@ -20,7 +28,7 @@ class Knowledge {
   final KnowledgeDomain domain;
   final String coverImageUrl;
   final String heroImageUrl;
-  final List<String> body;
+  final List<ArticleSection> body;
   final String didYouKnow;
   final List<ChallengeQuestion> challenges;
 

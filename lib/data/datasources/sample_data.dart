@@ -2,24 +2,42 @@ import '../models/knowledge.dart';
 
 /// 本地示例知识数据。
 /// 图片使用 picsum.photos 的稳定 seed，保证每次构建都能拿到同一张图。
-/// 所有图片服务均可追溯到公开服务方，首期由产品方确认使用合规。
+/// 每篇文章 3 节、6–8 段，足够建立对一个领域的初步认识。
 const List<Knowledge> sampleKnowledge = [
   Knowledge(
     id: 'space-invisible-architecture',
     title: 'The Invisible Architecture of the Universe',
     subtitle: 'What dark matter really does — and why we still cannot see it.',
     domain: KnowledgeDomain.space,
-    coverImageUrl:
-        'https://picsum.photos/seed/elsewhere-space-1/800/1000',
-    heroImageUrl:
-        'https://picsum.photos/seed/elsewhere-space-hero/1200/700',
+    coverImageUrl: 'https://picsum.photos/seed/elsewhere-space-1/800/1000',
+    heroImageUrl: 'https://picsum.photos/seed/elsewhere-space-hero/1200/700',
     didYouKnow:
         'About 85% of all matter in the universe is dark matter. It cannot be seen directly, but it warps the fabric of space around it — and we can measure that.',
     body: [
-      'When astronomers first mapped the rotation of spiral galaxies, they noticed something strange. The stars near the edges were moving far too fast for the visible material inside the galaxy to hold them together. Something else had to be there — something heavy, invisible, and distributed like a halo.',
-      'That something is dark matter. We now believe it makes up roughly 85% of all matter in the universe. It does not interact with light, which is why we cannot photograph it. But it does bend spacetime, and it tugs on the galaxies we can see.',
-      'The leading hypothesis is that dark matter is made of an entirely new type of elementary particle, one that the Standard Model of physics does not yet describe. Experiments deep underground are waiting for those particles to drift through and — very occasionally — nudge an atom.',
-      'If we are right, dark matter is the scaffolding on which every galaxy, every cluster of galaxies, and every long filament of the cosmic web was stitched together in the first billion years after the Big Bang.',
+      ArticleSection(
+        heading: 'A galaxy that should fly apart',
+        paragraphs: [
+          'In the 1930s, the Swiss astronomer Fritz Zwicky was measuring how fast galaxies move inside a distant cluster. The numbers did not add up. The visible mass of the cluster was far too small to hold its galaxies together at those speeds. They should have escaped long ago. Zwicky proposed that some unseen mass was doing the gravitational work, and he called it dunkle Materie — dark matter.',
+          'Forty years later, Vera Rubin found the same problem much closer to home. She measured the rotation of spiral galaxies, including our neighbour Andromeda, and expected the outer stars to slow down the way planets slow down as they move away from the Sun. Instead, the outer stars were moving just as fast as the inner ones. The galaxies were rotating as if they were embedded in a giant, invisible sphere of mass.',
+          'That is the shape of the evidence: not a photograph, but a set of motions that only make sense if there is more matter than we can see. The visible universe is the bright foam on an ocean we have not yet learned to measure.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'What dark matter is — and is not',
+        paragraphs: [
+          'Dark matter is not simply "stuff that is dark." It does not absorb, reflect, or emit light in any way we have detected. It passes through ordinary matter almost without noticing it, which is why billions of particles are drifting through your body right now and you feel nothing.',
+          'We know what it is not. It is not dust, because dust would block starlight. It is not dead stars or rogue planets, because we would see them gravitationally lensing background stars, and there are not nearly enough. It is not antimatter, which would produce a detectable glow when it met ordinary matter.',
+          'The leading idea is that dark matter is a new kind of particle, one that interacts with ordinary matter only through gravity and possibly one other very weak force. It would have been produced in the first fractions of a second after the Big Bang, and it would have shaped the cosmic web long before the first stars ignited.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'How we might finally see it',
+        paragraphs: [
+          'Because dark matter bends light, astronomers can map it without seeing it. When a distant galaxy is behind a cluster of dark matter, its image is stretched into arcs and rings. By measuring that distortion, we can reconstruct where the invisible mass sits. These maps show dark matter forming a scaffolding of filaments between galaxies — the skeleton of the universe.',
+          'On Earth, physicists are trying a different approach. Deep underground, in tanks of liquid xenon and germanium crystals, experiments wait for the rare moment when a dark matter particle bumps into an atomic nucleus. The detectors are shielded by kilometres of rock to block ordinary radiation. So far, no confirmed signal.',
+          'That silence is not failure. It is a narrowing of the possibilities. Each experiment rules out a range of masses and interaction strengths, and the search moves on. The universe has been hiding this material for thirteen billion years; a few more years of careful listening is a reasonable price.',
+        ],
+      ),
     ],
     challenges: [
       ChallengeQuestion(
@@ -53,19 +71,38 @@ const List<Knowledge> sampleKnowledge = [
   Knowledge(
     id: 'history-library-world',
     title: 'The Library That Tried to Hold the World',
-    subtitle: 'A journey into the ancient Library of Alexandria and the idea of knowing everything.',
+    subtitle:
+        'A journey into the ancient Library of Alexandria and the idea of knowing everything.',
     domain: KnowledgeDomain.history,
-    coverImageUrl:
-        'https://picsum.photos/seed/elsewhere-history-1/800/1000',
-    heroImageUrl:
-        'https://picsum.photos/seed/elsewhere-history-hero/1200/700',
+    coverImageUrl: 'https://picsum.photos/seed/elsewhere-history-1/800/1000',
+    heroImageUrl: 'https://picsum.photos/seed/elsewhere-history-hero/1200/700',
     didYouKnow:
         'To make sure no scroll left unseen, the Library borrowed every ship that landed in Alexandria, copied its scrolls, and kept the originals. The crew got the copies back.',
     body: [
-      'In the third century BCE, the Ptolemaic rulers of Egypt founded a library so ambitious that it is still the measure of all libraries. Its goal was simple: to gather every scroll written in the known world.',
-      'We call it the Library of Alexandria. But very little of the building remains. What we do know comes from the notes, epitaphs, and fragments of writers who used it — Callimachus, Eratosthenes, Theon, Hypatia. For three centuries it was the place where Greek, Egyptian, Persian, and Jewish thought rubbed against each other.',
-      'The standard story says it burned down in a single dramatic fire. The truth is messier. Parts of it were destroyed in different wars, different centuries, for different reasons. But before the last scroll went up in smoke, Alexandrian scholars had already copied, commented on, and transmitted most of what we still read from antiquity.',
-      'We still live inside their idea: that a single place could hold everything worth knowing.',
+      ArticleSection(
+        heading: 'A city built on papyrus',
+        paragraphs: [
+          'When Alexander the Great died in 323 BCE, his general Ptolemy took Egypt and made Alexandria his capital. The city was new, wealthy, and deliberately international. Its harbour sat at the edge of the Mediterranean, and its rulers wanted it to become the intellectual centre of the Greek world — a place where scholars from Athens, Babylon, and Jerusalem could be paid to think.',
+          'The instrument of that ambition was the Mouseion, a research institution attached to the royal palace, and the library that grew around it. It was not a quiet reading room. It was a factory for knowledge: scholars were fed and housed, given instruments, and expected to produce editions, commentaries, measurements, and maps.',
+          'The library\'s collection policy was famously aggressive. Ptolemy III is said to have borrowed the official texts of Greek tragedies from Athens, paid an enormous deposit, and then simply kept the originals. Ships arriving in Alexandria were searched for scrolls, which were copied on the spot. The copies went back to the owners; the originals stayed.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'The dream of universal knowledge',
+        paragraphs: [
+          'What made the library extraordinary was not its size — estimates range wildly, from tens of thousands to hundreds of thousands of scrolls — but its ambition. Callimachus compiled a catalogue of the whole collection, the Pinakes, organised by author and genre. It was, in effect, the first library science.',
+          'Eratosthenes, the library\'s chief librarian, measured the circumference of the Earth using shadows in two cities and got within a few percent of the modern value. Aristarchus proposed that the Sun, not the Earth, was at the centre of the cosmos, seventeen centuries before Copernicus. Herophilus and Erasistratus dissected human bodies and mapped the nervous system.',
+          'This is the part that is easy to forget: the library was not only a storehouse. It was a machine for producing new knowledge, and for a few centuries it worked better than anything before it.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'How it really ended',
+        paragraphs: [
+          'The popular story is a single catastrophic fire. In fact, the library declined over centuries, in pieces. Julius Caesar\'s troops set fire to ships in the harbour in 48 BCE, and part of the collection may have burned. Later, budget cuts and the loss of royal patronage weakened the institution. Roman rule moved the centre of gravity to other cities.',
+          'By the fourth century CE, the Mouseion had shrunk to a shadow of itself. What survived was not a building but a habit: the practice of copying, commenting, and arguing about texts. Much of what we still read from antiquity reached us through later scribes who worked in Alexandria and its successors.',
+          'The final irony is that the library\'s greatest project succeeded. The idea that knowledge should be collected, organised, and made available did not die with the building. It migrated into monasteries, universities, and eventually public libraries — including the one on your phone.',
+        ],
+      ),
     ],
     challenges: [
       ChallengeQuestion(
@@ -79,7 +116,8 @@ const List<Knowledge> sampleKnowledge = [
         correctIndex: 1,
       ),
       ChallengeQuestion(
-        question: 'What did the Library do with the scrolls that arrived on ships?',
+        question:
+            'What did the Library do with the scrolls that arrived on ships?',
         options: [
           'Burned them for warmth',
           'Copied them and kept the originals',
@@ -106,20 +144,44 @@ const List<Knowledge> sampleKnowledge = [
     subtitle: 'Impressionism, and why the 1870s stopped looking like the 1780s.',
     domain: KnowledgeDomain.art,
     coverImageUrl: 'https://picsum.photos/seed/elsewhere-art-1/800/1000',
-    heroImageUrl:
-        'https://picsum.photos/seed/elsewhere-art-hero/1200/700',
+    heroImageUrl: 'https://picsum.photos/seed/elsewhere-art-hero/1200/700',
     didYouKnow:
         'Critics first used the word "Impressionist" as a joke — from Monet\'s painting "Impression, Sunrise" — and the artists decided they liked it.',
     body: [
-      'In 1874, a group of Parisian painters held an exhibition the official academy would not host. They called it an "exhibition of the Impressionists," and for a while that was an insult. Their pictures looked unfinished. Faces were blurred. Edges were lost in the glare of sunlight.',
-      'What these painters were trying to do was radical: paint the world the way the eye actually sees it in motion, outdoors, at a specific hour of the day. Not the still, posed, indoor world of classical painting.',
-      'Editors of the time wrote that Monet, Renoir, and Pissarro had forgotten how to draw. But within a generation, Impressionism had redefined what a painting could be — and by extension, what a camera would eventually be allowed to do.',
-      'Every time you see a snapshot taken in afternoon light, you are looking through a frame the Impressionists built.',
+      ArticleSection(
+        heading: 'The salon and the rebels',
+        paragraphs: [
+          'In 1874, a group of Parisian painters held an exhibition in a photographer\'s studio because the official Salon would not accept them. The show included Monet\'s "Impression, Sunrise," a hazy harbour scene that a critic mocked as unfinished. He called the group Impressionists, intending it as an insult. They adopted it.',
+          'What the Salon wanted was history painting: grand scenes, polished surfaces, moral messages, and figures arranged like actors on a stage. What the Impressionists offered was something smaller and stranger — a moment, a glance, a specific quality of light on a specific afternoon.',
+          'This was not merely a change in taste. It was a change in what a painting was for. If the camera could capture a likeness, then painting could stop competing with photography and do something else: record the act of seeing itself.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'Painting the hour, not the object',
+        paragraphs: [
+          'The Impressionists painted outdoors, in front of the motif, rather than composing in a studio. They used portable tubes of paint, newly available, which let them work quickly. They painted in broken strokes, placing colours side by side and letting the eye mix them. Up close, a haystack is a cloud of coloured marks; from a few steps back, it becomes a haystack in morning light.',
+          'Monet returned to the same subjects again and again — haystacks, poplars, the façade of Rouen Cathedral — at different hours and seasons. The subject was not the thing; the subject was the light falling on the thing. This is why a series of thirty paintings of the same building can feel like thirty different works.',
+          'Renoir focused on people, especially the way sunlight filtered through leaves onto skin and fabric. Pissarro and Sisley painted roads, rivers, and villages with a quiet attention to weather. Degas, working mostly indoors, studied movement — dancers stretching, horses at the start — with the eye of someone who had looked at photographs.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'Why it still matters',
+        paragraphs: [
+          'Impressionism is now so familiar that it can seem harmless. But its central move is still radical: it insists that perception is subjective, embodied, and momentary. A painting does not show you the world; it shows you someone seeing the world.',
+          'That idea shaped everything that followed. Post-Impressionism pushed colour and form further. Cubism broke the single viewpoint. Abstract painting gave up the subject entirely. And photography, freed from the duty to document, began to explore its own syntax.',
+          'The next time you take a photograph because the light looks good, you are using a visual vocabulary that these painters helped invent.',
+        ],
+      ),
     ],
     challenges: [
       ChallengeQuestion(
         question: 'How did critics first receive the word "Impressionist"?',
-        options: ['As praise', 'As insult / joke', 'As neutral label', 'As legal term'],
+        options: [
+          'As praise',
+          'As insult / joke',
+          'As neutral label',
+          'As legal term',
+        ],
         correctIndex: 1,
       ),
       ChallengeQuestion(
@@ -138,19 +200,38 @@ const List<Knowledge> sampleKnowledge = [
   Knowledge(
     id: 'science-smallpox-eradication',
     title: 'The Disease the World Erased',
-    subtitle: 'Smallpox, Edward Jenner, and the longest battle medicine ever won.',
+    subtitle:
+        'Smallpox, Edward Jenner, and the longest battle medicine ever won.',
     domain: KnowledgeDomain.science,
-    coverImageUrl:
-        'https://picsum.photos/seed/elsewhere-science-1/800/1000',
-    heroImageUrl:
-        'https://picsum.photos/seed/elsewhere-science-hero/1200/700',
+    coverImageUrl: 'https://picsum.photos/seed/elsewhere-science-1/800/1000',
+    heroImageUrl: 'https://picsum.photos/seed/elsewhere-science-hero/1200/700',
     didYouKnow:
         'The last known natural case of smallpox occurred in Somalia in 1977. In 1980, the WHO declared the disease eradicated — the only disease in human history to have been fully eliminated.',
     body: [
-      'Smallpox killed an estimated 300 million people in the 20th century alone. For most of human history, there was nothing you could do about it except hope the fever broke.',
-      'Then in 1796, Edward Jenner — a rural English doctor — noticed that milkmaids who caught a mild disease called cowpox never caught smallpox. He scraped pus from a cowpox blister and injected it into an eight-year-old boy. The boy got a fever, survived, and was later exposed to smallpox. He did not get sick.',
-      'Jenner called this process vaccination, from the Latin word for cow. Over the next two centuries the technique improved. By the 1960s, the World Health Organization had launched the most ambitious public health campaign in history: ring vaccination, house-to-house, in every country that still had cases.',
-      'In 1980, the world stopped worrying about smallpox.',
+      ArticleSection(
+        heading: 'A killer older than cities',
+        paragraphs: [
+          'Smallpox is caused by variola, a virus that has probably infected humans for thousands of years. Egyptian mummies from the eighteenth dynasty show the characteristic pustules. The disease killed an estimated three hundred million people in the twentieth century alone, more than all the wars of that century combined.',
+          'There are two main forms. Variola major kills roughly thirty percent of uninfected victims, sometimes more. Variola minor kills about one percent. Survivors are often scarred and sometimes blinded. There is no treatment that reliably changes the outcome once the illness begins.',
+          'For most of history, the only defence was to survive it. In parts of Asia and Africa, people practised variolation: deliberately infecting a healthy person with material from a mild case, hoping to produce a mild illness and lifelong immunity. It worked often enough to be worth the risk, but it could also start outbreaks.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'The milkmaid\'s secret',
+        paragraphs: [
+          'In 1796, Edward Jenner, a country doctor in Gloucestershire, tested a folk observation: milkmaids who caught cowpox — a mild disease caught from cattle — did not catch smallpox. Jenner took material from a cowpox blister on a milkmaid\'s hand and inoculated an eight-year-old boy named James Phipps. The boy developed a mild fever and recovered.',
+          'Two months later, Jenner exposed the boy to smallpox. He did not become ill. Jenner repeated the experiment and published his findings in 1798. He called the technique vaccination, from vacca, the Latin word for cow.',
+          'The idea was not entirely new — variolation already existed — but Jenner\'s method was safer and could be transmitted from person to person. Within a century, vaccination had spread across Europe and the Americas. It was the first vaccine, and it established a principle that would eventually save hundreds of millions of lives.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'The last case',
+        paragraphs: [
+          'Eradication was not inevitable. Smallpox survived in poorer regions where vaccination was incomplete, and the virus could always cross a border. In 1967, the World Health Organization launched an intensified campaign with a simple strategy: ring vaccination. When a case was found, health workers vaccinated everyone in the surrounding area, creating a firewall of immunity around each outbreak.',
+          'The campaign required extraordinary logistics: motorcycles, cold chains, paper records, and thousands of local workers who knew their villages. It also required trust, which was often harder to build than the vaccine itself. In some places, teams had to negotiate with religious authorities and address fears that vaccination was a foreign plot.',
+          'The last naturally occurring case was in Merska, Somalia, in 1977. In 1980, the World Health Assembly declared smallpox eradicated. The virus now exists officially in only two high-security laboratories. It is the only human disease to have been completely eliminated.',
+        ],
+      ),
     ],
     challenges: [
       ChallengeQuestion(
@@ -164,8 +245,14 @@ const List<Knowledge> sampleKnowledge = [
         correctIndex: 2,
       ),
       ChallengeQuestion(
-        question: 'Who performed the first successful vaccination experiment?',
-        options: ['Louis Pasteur', 'Edward Jenner', 'Alexander Fleming', 'Marie Curie'],
+        question:
+            'Who performed the first successful vaccination experiment?',
+        options: [
+          'Louis Pasteur',
+          'Edward Jenner',
+          'Alexander Fleming',
+          'Marie Curie',
+        ],
         correctIndex: 1,
       ),
     ],
@@ -175,17 +262,35 @@ const List<Knowledge> sampleKnowledge = [
     title: 'The Wood Wide Web',
     subtitle: 'How fungi turned every forest into a single conversation.',
     domain: KnowledgeDomain.nature,
-    coverImageUrl:
-        'https://picsum.photos/seed/elsewhere-nature-1/800/1000',
-    heroImageUrl:
-        'https://picsum.photos/seed/elsewhere-nature-hero/1200/700',
+    coverImageUrl: 'https://picsum.photos/seed/elsewhere-nature-1/800/1000',
+    heroImageUrl: 'https://picsum.photos/seed/elsewhere-nature-hero/1200/700',
     didYouKnow:
         'Trees can send carbon, warning signals, and even small amounts of poison to other trees through mycelial networks — and the trees on the receiving end change their behavior.',
     body: [
-      'Beneath almost every forest floor there is a network of fungal threads called mycelium. Together they form something like a web — thin, branching, and often bigger than the trees above them.',
-      'For a long time we thought fungi were just decomposers, quietly turning dead matter into dirt. We now know they are also the internet of the forest. Trees connect to each other through fungal partnerships, sending sugar, warnings about insect attacks, and small chemical messages across distances that would otherwise isolate them.',
-      'A dying tree can pump carbon into its neighbors before it falls. A young sapling growing under the shade of a mature tree can receive sugar through the fungal link, helping it survive until it reaches the canopy.',
-      'None of this is intentional in the way human speech is. But the forest — at scales too small to see — is a conversation.',
+      ArticleSection(
+        heading: 'The forest beneath the forest',
+        paragraphs: [
+          'If you dig into the soil of an old forest, you find a dense mat of white threads. These are hyphae, the branching filaments of fungi. Bound together, they form mycelium, a network that can extend for kilometres and live for centuries. The largest known organism on Earth is a single honey fungus in Oregon, spread across nearly ten square kilometres.',
+          'Most trees are connected to this network. Their roots form partnerships with fungi called mycorrhizae: the fungus supplies water and minerals, especially phosphorus and nitrogen, while the tree supplies sugars made by photosynthesis. The arrangement is ancient — it probably helped plants colonise land in the first place.',
+          'A single tree can be linked to dozens of fungal partners, and those partners can link to other trees. The result is not a simple pipeline but a marketplace, with goods moving in many directions at once.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'A market in the soil',
+        paragraphs: [
+          'Experiments using labelled carbon have shown that sugars can move from one tree to another through shared fungal networks. In one well-known study, Douglas firs and paper birches exchanged carbon depending on the season: the birch, which leafs out earlier, sent sugar to the fir in spring; the fir, which keeps its needles through winter, returned the favour later in the year.',
+          'Trees also appear to send warning signals. When a tree is attacked by insects, it can release volatile chemicals that warn neighbours, which then ramp up their own defences. Some of these signals may travel through the fungal network as well as through the air, though the evidence is still debated.',
+          'The most striking examples involve "mother trees," large older individuals that remain connected to younger saplings. These older trees can channel carbon to their offspring, helping them survive in the shade of the canopy. When a mother tree is dying, it may release its stored resources into the network over a period of years.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'What trees actually exchange',
+        paragraphs: [
+          'It is tempting to romanticise this as a kind of forest internet, with trees sending messages and looking after each other. The reality is more complicated. Fungi are not neutral cables; they have their own interests, and they may take a substantial share of the carbon passing through them. Some plants even cheat, stealing nutrients without paying.',
+          'The exchange is also uneven. Not every tree is connected to every other tree, and not every signal is beneficial. A dying tree may leak its carbon to neighbours simply because its membranes are failing, not because it is being generous.',
+          'Still, the core finding is solid: a forest is not a collection of independent trees. It is a community mediated by fungi, in which resources and information move in ways we are only beginning to understand. The next time you stand under a canopy, remember that most of the forest is under your feet.',
+        ],
+      ),
     ],
     challenges: [
       ChallengeQuestion(
@@ -194,7 +299,8 @@ const List<Knowledge> sampleKnowledge = [
         correctIndex: 0,
       ),
       ChallengeQuestion(
-        question: 'What kind of signal can trees send through fungal networks?',
+        question:
+            'What kind of signal can trees send through fungal networks?',
         options: [
           'Only water',
           'Only nutrients',
@@ -208,24 +314,48 @@ const List<Knowledge> sampleKnowledge = [
   Knowledge(
     id: 'literature-don-quixote',
     title: 'The Novel That Invented Reading',
-    subtitle: 'Cervantes, Don Quixote, and the strange birth of the modern self.',
+    subtitle:
+        'Cervantes, Don Quixote, and the strange birth of the modern self.',
     domain: KnowledgeDomain.literature,
-    coverImageUrl:
-        'https://picsum.photos/seed/elsewhere-lit-1/800/1000',
-    heroImageUrl:
-        'https://picsum.photos/seed/elsewhere-lit-hero/1200/700',
+    coverImageUrl: 'https://picsum.photos/seed/elsewhere-lit-1/800/1000',
+    heroImageUrl: 'https://picsum.photos/seed/elsewhere-lit-hero/1200/700',
     didYouKnow:
         'Don Quixote was published in two parts, ten years apart — and part two is the first example in history of a character reading part one of himself.',
     body: [
-      'There were long prose fictions before Don Quixote. What made it new was the voice: unreliable, self-conscious, playful with its own status as a book.',
-      'The old knight Alonso Quijano reads so many romances that he loses his mind and renames himself Don Quixote de la Mancha. He sets out to right wrongs and find glory, along with a sensible peasant named Sancho Panza. Nothing quite works the way he expects it to — and the novel keeps laughing at both of them and itself.',
-      'Cervantes published part one in 1605. Ten years later a fake sequel appeared, written by an anonymous author. Cervantes responded with part two, and in it Don Quixote meets characters who have read part one. He knows he is a character in someone else\'s book.',
-      'That trick is now everywhere. But Cervantes built the first stage.',
+      ArticleSection(
+        heading: 'A book about books',
+        paragraphs: [
+          'Don Quixote begins with a man reading. Alonso Quijano, a minor gentleman in La Mancha, spends his days and nights with chivalric romances until his brain dries out and he decides to become a knight himself. He polishes his grandfather\'s armour, names his horse Rocinante, and recruits a farmer, Sancho Panza, as his squire with the promise of an island to govern.',
+          'The joke is not just that Quixote is mad. It is that he has read too much and believes what he has read. He sees windmills as giants, inns as castles, and ordinary strangers as enchanters. The novel is, among other things, a satire of the books that came before it — a book that eats other books.',
+          'Cervantes published part one in 1605. It was an immediate success, and it made him famous in a way that his earlier plays and pastoral romances had not. But he did not immediately write a sequel. For a decade, the characters lived only in the imagination of readers — and in the hands of an imitator.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'The first reader inside the story',
+        paragraphs: [
+          'In 1614, a writer using the pseudonym Avellaneda published a fake sequel. It was not very good, and it insulted Cervantes. Cervantes responded with his own part two, published in 1615, and in it he did something no novelist had done before: his characters know they are famous.',
+          'When Quixote and Sancho travel through Spain in part two, strangers recognise them from the book. They have read part one. They ask Quixote about the windmills. At one point, Quixote visits a printing shop and sees his own story being printed. The boundary between fiction and the world of the reader collapses.',
+          'This is why Don Quixote is often called the first modern novel. It is not just a story about a knight; it is a story about what happens when a story enters the world and changes the people who read it — including the people inside it.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'Why it still feels modern',
+        paragraphs: [
+          'Cervantes is playful in a way that still feels contemporary. He interrupts the narrative to argue with his own characters. He claims the manuscript was translated from Arabic by a historian named Cide Hamete Benengeli, then questions that historian\'s reliability. He includes a scene where characters discuss whether the first part of the novel is accurate.',
+          'The novel also has a strange emotional depth. Quixote is ridiculous, but he is also generous, brave, and genuinely committed to a code of honour that the world around him has abandoned. Sancho begins as a comic sidekick and becomes something like a friend. By the end, the two of them are among the most fully realised characters in European literature.',
+          'Every unreliable narrator, every metafictional joke, every character who seems to know they are in a book — all of it starts here. Cervantes built the stage, and we have been performing on it ever since.',
+        ],
+      ),
     ],
     challenges: [
       ChallengeQuestion(
         question: 'What was the real name of the man who became Don Quixote?',
-        options: ['Miguel de Cervantes', 'Alonso Quijano', 'Sancho Panza', 'Rocinante'],
+        options: [
+          'Miguel de Cervantes',
+          'Alonso Quijano',
+          'Sancho Panza',
+          'Rocinante',
+        ],
         correctIndex: 1,
       ),
       ChallengeQuestion(

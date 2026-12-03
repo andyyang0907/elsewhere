@@ -180,8 +180,11 @@ class _ChallengePageState extends ConsumerState<ChallengePage> {
 
   Future<void> _next() async {
     if (_isLast) {
-      // 标记挑战已完成，写入持久化
-      await ref.read(collectionProvider.notifier).markChallengeCompleted(widget.knowledgeId);
+      // 标记挑战已完成，并让 Knowledge 页立刻知道「已测过」。
+      await ref
+          .read(collectionProvider.notifier)
+          .markChallengeCompleted(widget.knowledgeId);
+      ref.invalidate(completedChallengesProvider);
       if (!mounted) return;
       // 进入 Reward
       context.go('/reward/${widget.knowledgeId}');

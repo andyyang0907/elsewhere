@@ -4,9 +4,8 @@ import 'package:go_router/go_router.dart';
 import '../app/theme/app_colors.dart';
 import '../app/theme/app_typography.dart';
 
-/// 底部四栏导航（Discover / Explore / Collection / Profile）的容器。
-/// 颜色：未选中 #B8C5D6，选中白色。
-/// 内容高度 68 dp，底部额外安全区域。
+/// 底部两栏导航：Discover / Collection。
+/// 产品先做核心闭环，不堆砌空 Tab。
 class ElsewhereScaffold extends StatelessWidget {
   final StatefulNavigationShell navigationShell;
 
@@ -30,35 +29,28 @@ class _BottomNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hPadding = MediaQuery.of(context).padding.bottom;
-    final items = const [
-      _NavItem(label: 'Discover', icon: Icons.compass_calibration_rounded),
-      _NavItem(label: 'Explore', icon: Icons.explore_rounded),
+    final bottomSafe = MediaQuery.of(context).padding.bottom;
+    const items = [
+      _NavItem(label: 'Discover', icon: Icons.explore_rounded),
       _NavItem(label: 'Collection', icon: Icons.bookmark_rounded),
-      _NavItem(label: 'Profile', icon: Icons.person_rounded),
     ];
     return Container(
       color: AppColors.deepOcean,
       padding: EdgeInsets.only(
-          left: 24, right: 24, bottom: 12 + hPadding, top: 12),
+          left: 48, right: 48, bottom: 8 + bottomSafe, top: 8),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: List.generate(items.length, (i) {
-          final selected = navigationShell.currentIndex == i;
           return _BottomNavButton(
             item: items[i],
-            selected: selected,
-            onTap: () => _goBranch(i),
+            selected: navigationShell.currentIndex == i,
+            onTap: () => navigationShell.goBranch(
+              i,
+              initialLocation: i == navigationShell.currentIndex,
+            ),
           );
         }),
       ),
-    );
-  }
-
-  void _goBranch(int index) {
-    navigationShell.goBranch(
-      index,
-      initialLocation: index == navigationShell.currentIndex,
     );
   }
 }
@@ -88,29 +80,22 @@ class _BottomNavButton extends StatelessWidget {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
         curve: Curves.easeOutCubic,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 4),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
-              child: Icon(
-                item.icon,
-                key: ValueKey<bool>(selected),
-                color: selected ? Colors.white : AppColors.textMutedOnDark,
-                size: 22,
-                fill: selected ? 1 : 0,
-                weight: selected ? 600 : 400,
-              ),
+            Icon(
+              item.icon,
+              color: selected ? Colors.white : AppColors.textMutedOnDark,
+              size: 20,
+              fill: selected ? 1 : 0,
             ),
-            const SizedBox(height: 6),
+            const SizedBox(height: 3),
             Text(
               item.label,
               style: AppTypography.caption(
-                color: selected
-                    ? Colors.white
-                    : AppColors.textMutedOnDark,
-              ),
+                color: selected ? Colors.white : AppColors.textMutedOnDark,
+              ).copyWith(fontSize: 10),
             ),
           ],
         ),

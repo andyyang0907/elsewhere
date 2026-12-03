@@ -3,18 +3,18 @@ import 'package:go_router/go_router.dart';
 
 import 'app.dart';
 import '../features/challenge/presentation/challenge_page.dart';
+import '../features/collection/presentation/card_view_page.dart';
 import '../features/collection/presentation/collection_page.dart';
 import '../features/discover/presentation/discover_page.dart';
 import '../features/knowledge/presentation/knowledge_page.dart';
 import '../features/profile/presentation/ai_settings_page.dart';
-import '../features/profile/presentation/profile_page.dart';
 import '../features/reward/presentation/reward_page.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
 
 /// ELSEWHERE 页面路由。
-/// 底部四栏 Tab 通过 StatefulShellRoute 保持页面状态。
-/// Knowledge / Challenge / Reward 通过独立 Navigator 承载，离开 Tab 壳。
+/// 底部只有 Discover / Collection 两个 Tab，保持轻量。
+/// Knowledge / Challenge / Reward / Card 使用根 Navigator 全屏展示。
 final appRouter = GoRouter(
   navigatorKey: rootNavigatorKey,
   initialLocation: '/discover',
@@ -32,29 +32,24 @@ final appRouter = GoRouter(
         ]),
         StatefulShellBranch(routes: [
           GoRoute(
-            path: '/explore',
-            pageBuilder: (_, __) => const NoTransitionPage(
-              child: Scaffold(
-                body: Center(child: Text('Explore (coming soon)')),
-              ),
-            ),
-          ),
-        ]),
-        StatefulShellBranch(routes: [
-          GoRoute(
             path: '/collection',
             pageBuilder: (_, __) =>
                 const NoTransitionPage(child: CollectionPage()),
           ),
         ]),
-        StatefulShellBranch(routes: [
-          GoRoute(
-            path: '/profile',
-            pageBuilder: (_, __) =>
-                const NoTransitionPage(child: ProfilePage()),
-          ),
-        ]),
       ],
+    ),
+
+    GoRoute(
+      path: '/card/:id',
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, state) => CustomTransitionPage(
+        key: state.pageKey,
+        child: CardViewPage(knowledgeId: state.pathParameters['id']!),
+        transitionDuration: const Duration(milliseconds: 260),
+        transitionsBuilder: (_, animation, __, child) =>
+            FadeTransition(opacity: animation, child: child),
+      ),
     ),
 
     GoRoute(

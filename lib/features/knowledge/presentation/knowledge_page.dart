@@ -8,6 +8,7 @@ import '../../../app/theme/app_radius.dart';
 import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../data/repositories/knowledge_repository.dart';
+import '../../../data/repositories/collection_repository.dart';
 import '../../../data/models/knowledge.dart';
 import '../widgets/ask_about_sheet.dart';
 
@@ -23,13 +24,30 @@ class KnowledgePage extends ConsumerWidget {
           (k) => k.id == knowledgeId,
           orElse: () => throw StateError('Unknown knowledge: $knowledgeId'),
         );
-    return _KnowledgeScaffold(knowledge: knowledge);
+    final completed = ref
+            .watch(completedChallengesProvider)
+            .value
+            ?.contains(knowledgeId) ??
+        false;
+    final collected = (ref.watch(collectionProvider).value ?? const [])
+        .any((e) => e.knowledgeId == knowledgeId);
+    return _KnowledgeScaffold(
+      knowledge: knowledge,
+      challengeCompleted: completed,
+      collected: collected,
+    );
   }
 }
 
 class _KnowledgeScaffold extends StatelessWidget {
   final Knowledge knowledge;
-  const _KnowledgeScaffold({required this.knowledge});
+  final bool challengeCompleted;
+  final bool collected;
+  const _KnowledgeScaffold({
+    required this.knowledge,
+    required this.challengeCompleted,
+    required this.collected,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +95,8 @@ class _KnowledgeScaffold extends StatelessWidget {
             knowledgeId: knowledge.id,
             hPadding: hPadding,
             bottomSafe: bottomSafe,
+            challengeCompleted: challengeCompleted,
+            collected: collected,
           ),
         ],
       ),
@@ -123,12 +143,7 @@ class _TopNavBar extends StatelessWidget {
                     .copyWith(letterSpacing: 2),
               ),
             ),
-            const SizedBox(
-              width: 44,
-              height: 44,
-              child: Icon(Icons.favorite_border_rounded,
-                  color: AppColors.textPrimary, size: 22),
-            ),
+            const SizedBox(width: 44),
           ],
         ),
       ),
@@ -292,16 +307,14 @@ class _ArticleBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 模拟分章节：段落 + 章节标题 + 段落 + 章节标题 + 段落
-    final paragraphs = knowledge.body;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        for (var i = 0; i < paragraphs.length; i++) ...[
-          if (i > 0) const SizedBox(height: AppSpacing.xxl),
-          if (i == 1 || i == 3) ...[
+        for (var s = 0; s < knowledge.body.length; s++) ...[
+          if (s > 0) const SizedBox(height: AppSpacing.xxl),
+          if (knowledge.body[s].heading != null) ...[
             Text(
-              _sectionTitle(i),
+              knowledge.body[s].heading!,
               style: const TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w700,
@@ -311,21 +324,16 @@ class _ArticleBody extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.md),
           ],
-          Text(
-            paragraphs[i],
-            style: AppTypography.bodyLarge(color: AppColors.textPrimary),
-          ),
+          for (var i = 0; i < knowledge.body[s].paragraphs.length; i++) ...[
+            if (i > 0) const SizedBox(height: AppSpacing.lg),
+            Text(
+              knowledge.body[s].paragraphs[i],
+              style: AppTypography.bodyLarge(color: AppColors.textPrimary),
+            ),
+          ],
         ],
       ],
     );
-  }
-
-  String _sectionTitle(int i) {
-    return switch (i) {
-      1 => 'A Place of Knowledge',
-      3 => 'What We Still Don\'t Know',
-      _ => '',
-    };
   }
 }
 
@@ -335,12 +343,32 @@ class _ChallengeButton extends StatelessWidget {
   final String knowledgeId;
   final double hPadding;
   final double bottomSafe;
+  final bool challengeCompleted;
+  final bool collected;
 
   const _ChallengeButton({
     required this.knowledgeId,
     required this.hPadding,
     required this.bottomSafe,
+    required this.challengeCompleted,
+    required this.collected,
   });
+
+  String get _label {
+    if (challengeCompleted && collected) return 'Open Your Card →';
+    if (challengeCompleted) return 'See Your Reward →';
+    return 'Test Your Discovery →';
+  }
+
+  void _onTap(BuildContext context) {
+    if (challengeCompleted && collected) {
+      context.push('/card/$knowledgeId');
+    } else if (challengeCompleted) {
+      context.push('/reward/$knowledgeId');
+    } else {
+      context.push('/challenge/$knowledgeId');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -352,7 +380,7 @@ class _ChallengeButton extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(26),
-          onTap: () => context.push('/challenge/$knowledgeId'),
+          onTap: () => _onTap(context),
           child: Container(
             height: 52,
             decoration: BoxDecoration(
@@ -361,7 +389,7 @@ class _ChallengeButton extends StatelessWidget {
             ),
             alignment: Alignment.center,
             child: Text(
-              'Test Your Discovery →',
+              _label,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 15,

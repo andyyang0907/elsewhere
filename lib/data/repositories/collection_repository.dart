@@ -134,3 +134,9 @@ final collectionProvider =
     AsyncNotifierProvider<CollectionNotifier, List<CollectionEntry>>(
   CollectionNotifier.new,
 );
+
+/// 已通过挑战的知识 ID 集合（持久化在 SharedPreferences）。
+/// Challenge 完成后会 invalidate 一次，返回 Knowledge 页即可立即生效。
+final completedChallengesProvider = FutureProvider<Set<String>>((ref) async {
+  return ref.watch(collectionProvider.notifier).completedChallengeIds();
+});
