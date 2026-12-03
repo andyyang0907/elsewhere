@@ -1,7 +1,7 @@
 import '../models/knowledge.dart';
 
 /// 本地示例知识数据。
-/// 图片使用 picsum.photos 的稳定 seed，保证每次构建都能拿到同一张图。
+/// 图片使用 Unsplash 固定图片 ID（可按 URL 溯源），并由 fit 参数裁剪到需要尺寸。
 /// 每篇文章 3 节、6–8 段，足够建立对一个领域的初步认识。
 const List<Knowledge> sampleKnowledge = [
   Knowledge(
@@ -9,8 +9,8 @@ const List<Knowledge> sampleKnowledge = [
     title: 'The Invisible Architecture of the Universe',
     subtitle: 'What dark matter really does — and why we still cannot see it.',
     domain: KnowledgeDomain.space,
-    coverImageUrl: 'https://picsum.photos/seed/elsewhere-space-1/800/1000',
-    heroImageUrl: 'https://picsum.photos/seed/elsewhere-space-hero/1200/700',
+    coverImageUrl: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl: 'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?auto=format&fit=crop&w=1200&q=80',
     didYouKnow:
         'About 85% of all matter in the universe is dark matter. It cannot be seen directly, but it warps the fabric of space around it — and we can measure that.',
     body: [
@@ -74,8 +74,8 @@ const List<Knowledge> sampleKnowledge = [
     subtitle:
         'A journey into the ancient Library of Alexandria and the idea of knowing everything.',
     domain: KnowledgeDomain.history,
-    coverImageUrl: 'https://picsum.photos/seed/elsewhere-history-1/800/1000',
-    heroImageUrl: 'https://picsum.photos/seed/elsewhere-history-hero/1200/700',
+    coverImageUrl: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1200&q=80',
     didYouKnow:
         'To make sure no scroll left unseen, the Library borrowed every ship that landed in Alexandria, copied its scrolls, and kept the originals. The crew got the copies back.',
     body: [
@@ -143,8 +143,8 @@ const List<Knowledge> sampleKnowledge = [
     title: 'Painting Light Before the Camera',
     subtitle: 'Impressionism, and why the 1870s stopped looking like the 1780s.',
     domain: KnowledgeDomain.art,
-    coverImageUrl: 'https://picsum.photos/seed/elsewhere-art-1/800/1000',
-    heroImageUrl: 'https://picsum.photos/seed/elsewhere-art-hero/1200/700',
+    coverImageUrl: 'https://images.unsplash.com/photo-1541961017774-22349e4a1262?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl: 'https://images.unsplash.com/photo-1578321272176-b7bbc0679853?auto=format&fit=crop&w=1200&q=80',
     didYouKnow:
         'Critics first used the word "Impressionist" as a joke — from Monet\'s painting "Impression, Sunrise" — and the artists decided they liked it.',
     body: [
@@ -203,8 +203,8 @@ const List<Knowledge> sampleKnowledge = [
     subtitle:
         'Smallpox, Edward Jenner, and the longest battle medicine ever won.',
     domain: KnowledgeDomain.science,
-    coverImageUrl: 'https://picsum.photos/seed/elsewhere-science-1/800/1000',
-    heroImageUrl: 'https://picsum.photos/seed/elsewhere-science-hero/1200/700',
+    coverImageUrl: 'https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1200&q=80',
     didYouKnow:
         'The last known natural case of smallpox occurred in Somalia in 1977. In 1980, the WHO declared the disease eradicated — the only disease in human history to have been fully eliminated.',
     body: [
@@ -262,8 +262,8 @@ const List<Knowledge> sampleKnowledge = [
     title: 'The Wood Wide Web',
     subtitle: 'How fungi turned every forest into a single conversation.',
     domain: KnowledgeDomain.nature,
-    coverImageUrl: 'https://picsum.photos/seed/elsewhere-nature-1/800/1000',
-    heroImageUrl: 'https://picsum.photos/seed/elsewhere-nature-hero/1200/700',
+    coverImageUrl: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl: 'https://images.unsplash.com/photo-1511497584788-876760111969?auto=format&fit=crop&w=1200&q=80',
     didYouKnow:
         'Trees can send carbon, warning signals, and even small amounts of poison to other trees through mycelial networks — and the trees on the receiving end change their behavior.',
     body: [
@@ -317,8 +317,8 @@ const List<Knowledge> sampleKnowledge = [
     subtitle:
         'Cervantes, Don Quixote, and the strange birth of the modern self.',
     domain: KnowledgeDomain.literature,
-    coverImageUrl: 'https://picsum.photos/seed/elsewhere-lit-1/800/1000',
-    heroImageUrl: 'https://picsum.photos/seed/elsewhere-lit-hero/1200/700',
+    coverImageUrl: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80',
     didYouKnow:
         'Don Quixote was published in two parts, ten years apart — and part two is the first example in history of a character reading part one of himself.',
     body: [

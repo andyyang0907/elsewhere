@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -54,51 +55,58 @@ class _KnowledgeScaffold extends StatelessWidget {
     final hPadding = context.hPadding;
     final bottomSafe = MediaQuery.of(context).padding.bottom;
 
-    return Scaffold(
-      backgroundColor: AppColors.mistWhite,
-      body: Stack(
-        children: [
-          SafeArea(
-            bottom: false,
-            top: false,
-            child: ListView(
-              padding: EdgeInsets.only(top: 56), // 顶部导航高度
-              children: [
-                _HeroImage(knowledge: knowledge),
-                SizedBox(height: AppSpacing.xl),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: hPadding),
-                  child: _TitleBlock(knowledge: knowledge),
-                ),
-                SizedBox(height: AppSpacing.xl),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: hPadding),
-                  child: _DidYouKnowCard(fact: knowledge.didYouKnow),
-                ),
-                SizedBox(height: AppSpacing.md),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: hPadding),
-                  child: _AskAboutEntry(knowledge: knowledge),
-                ),
-                SizedBox(height: AppSpacing.xxl),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: hPadding),
-                  child: _ArticleBody(knowledge: knowledge),
-                ),
-                // 底部 Challenge 按钮预留空间
-                SizedBox(height: 120 + bottomSafe),
-              ],
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark.copyWith(
+        statusBarColor: Colors.transparent,
+        systemNavigationBarColor: AppColors.mistWhite,
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
+      child: Scaffold(
+        backgroundColor: AppColors.mistWhite,
+        body: Stack(
+          children: [
+            SafeArea(
+              bottom: false,
+              top: false,
+              child: ListView(
+                padding: EdgeInsets.only(top: 56), // 顶部导航高度
+                children: [
+                  _HeroImage(knowledge: knowledge),
+                  SizedBox(height: AppSpacing.xl),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: hPadding),
+                    child: _TitleBlock(knowledge: knowledge),
+                  ),
+                  SizedBox(height: AppSpacing.xl),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: hPadding),
+                    child: _DidYouKnowCard(fact: knowledge.didYouKnow),
+                  ),
+                  SizedBox(height: AppSpacing.md),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: hPadding),
+                    child: _AskAboutEntry(knowledge: knowledge),
+                  ),
+                  SizedBox(height: AppSpacing.xxl),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: hPadding),
+                    child: _ArticleBody(knowledge: knowledge),
+                  ),
+                  // 底部 Challenge 按钮预留空间
+                  SizedBox(height: 120 + bottomSafe),
+                ],
+              ),
             ),
-          ),
-          _TopNavBar(knowledge: knowledge, hPadding: hPadding),
-          _ChallengeButton(
-            knowledgeId: knowledge.id,
-            hPadding: hPadding,
-            bottomSafe: bottomSafe,
-            challengeCompleted: challengeCompleted,
-            collected: collected,
-          ),
-        ],
+            _TopNavBar(knowledge: knowledge, hPadding: hPadding),
+            _ChallengeButton(
+              knowledgeId: knowledge.id,
+              hPadding: hPadding,
+              bottomSafe: bottomSafe,
+              challengeCompleted: challengeCompleted,
+              collected: collected,
+            ),
+          ],
+        ),
       ),
     );
   }
