@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../app/theme/app_breakpoints.dart';
 import '../../../app/theme/app_colors.dart';
@@ -112,7 +113,7 @@ class ProfilePage extends ConsumerWidget {
                   .copyWith(letterSpacing: 2),
             ),
             const SizedBox(height: AppSpacing.sm),
-            _SettingRow(icon: Icons.auto_awesome, label: 'Ask About This', value: 'Coming soon'),
+            _SettingRow(icon: Icons.auto_awesome, label: 'Ask About This', value: 'API Settings', onTap: () => context.push('/ai-settings')),
             const SizedBox(height: AppSpacing.xxl),
 
             Center(
@@ -175,19 +176,21 @@ class _SettingRow extends StatelessWidget {
   final String label;
   final String? value;
   final Widget? trailing;
+  final VoidCallback? onTap;
 
   const _SettingRow({
     required this.icon,
     required this.label,
     this.value,
     this.trailing,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 4),
-      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md, vertical: AppSpacing.md),
+    final row = Container(
+      padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.md, vertical: AppSpacing.md),
       decoration: BoxDecoration(
         color: AppColors.slateBlue.withValues(alpha: 0.25),
         borderRadius: BorderRadius.circular(AppRadius.small),
@@ -214,6 +217,23 @@ class _SettingRow extends StatelessWidget {
             ),
           if (trailing != null) trailing!,
         ],
+      ),
+    );
+    if (onTap == null) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: row,
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(AppRadius.small),
+          onTap: onTap,
+          child: row,
+        ),
       ),
     );
   }

@@ -6,6 +6,7 @@ import '../features/challenge/presentation/challenge_page.dart';
 import '../features/collection/presentation/collection_page.dart';
 import '../features/discover/presentation/discover_page.dart';
 import '../features/knowledge/presentation/knowledge_page.dart';
+import '../features/profile/presentation/ai_settings_page.dart';
 import '../features/profile/presentation/profile_page.dart';
 import '../features/reward/presentation/reward_page.dart';
 
@@ -56,6 +57,17 @@ final appRouter = GoRouter(
       ],
     ),
 
+    GoRoute(
+      path: '/ai-settings',
+      parentNavigatorKey: rootNavigatorKey,
+      pageBuilder: (_, state) => CustomTransitionPage(
+        key: state.pageKey,
+        child: const AiSettingsPage(),
+        transitionDuration: const Duration(milliseconds: 240),
+        transitionsBuilder: (_, animation, __, child) =>
+            FadeTransition(opacity: animation, child: child),
+      ),
+    ),
     GoRoute(
       path: '/knowledge/:id',
       parentNavigatorKey: rootNavigatorKey,

@@ -9,6 +9,7 @@ import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
 import '../../../data/repositories/knowledge_repository.dart';
 import '../../../data/models/knowledge.dart';
+import '../widgets/ask_about_sheet.dart';
 
 /// Knowledge 阅读页：Mist White 浅色背景 + Hero Image + Did You Know + 正文 + Challenge 入口。
 class KnowledgePage extends ConsumerWidget {
@@ -56,6 +57,11 @@ class _KnowledgeScaffold extends StatelessWidget {
                   padding: EdgeInsets.symmetric(horizontal: hPadding),
                   child: _DidYouKnowCard(fact: knowledge.didYouKnow),
                 ),
+                SizedBox(height: AppSpacing.md),
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: hPadding),
+                  child: _AskAboutEntry(knowledge: knowledge),
+                ),
                 SizedBox(height: AppSpacing.xxl),
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: hPadding),
@@ -87,6 +93,7 @@ class _TopNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final topSafe = MediaQuery.of(context).padding.top;
     return Positioned(
       top: 0,
       left: 0,
@@ -230,6 +237,48 @@ class _DidYouKnowCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// ── Ask About This 入口 ────────────────────────────────────────────────
+
+class _AskAboutEntry extends StatelessWidget {
+  final Knowledge knowledge;
+  const _AskAboutEntry({required this.knowledge});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadius.medium),
+        onTap: () => AskAboutSheet.show(context, knowledge),
+        child: Container(
+          height: 48,
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(AppRadius.medium),
+            border: Border.all(color: AppColors.divider),
+          ),
+          child: Row(
+            children: [
+              const Icon(Icons.auto_awesome,
+                  color: AppColors.deepOcean, size: 18),
+              const SizedBox(width: 8),
+              Text(
+                'Ask About This',
+                style: AppTypography.bodyMedium(color: AppColors.deepOcean)
+                    .copyWith(fontWeight: FontWeight.w600),
+              ),
+              const Spacer(),
+              const Icon(Icons.arrow_forward_rounded,
+                  color: AppColors.textSecondary, size: 18),
+            ],
+          ),
+        ),
       ),
     );
   }

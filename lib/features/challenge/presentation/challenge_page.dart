@@ -175,7 +175,6 @@ class _ChallengePageState extends ConsumerState<ChallengePage> {
     setState(() {
       _selected = i;
       _showFeedback = true;
-      if (i != _questions[_current].correctIndex) _allCorrect = false;
     });
   }
 
