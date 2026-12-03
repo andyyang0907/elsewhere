@@ -1,11 +1,17 @@
-/// 领域：Space / History / Art / Science / Nature / Literature
+/// 领域
 enum KnowledgeDomain {
   space('SPACE', 'ASTRONOMY'),
   history('HISTORY', 'EXPLORATION'),
   art('ART', 'CULTURE'),
   science('SCIENCE', 'PHYSICS'),
   nature('NATURE', 'BIOLOGY'),
-  literature('LITERATURE', 'PHILOSOPHY');
+  literature('LITERATURE', 'PHILOSOPHY'),
+  philosophy('PHILOSOPHY', 'IDEAS'),
+  psychology('PSYCHOLOGY', 'MIND'),
+  technology('TECHNOLOGY', 'INNOVATION'),
+  music('MUSIC', 'SOUND'),
+  architecture('ARCHITECTURE', 'DESIGN'),
+  medicine('MEDICINE', 'HEALTH');
 
   final String label;
   final String sublabel;

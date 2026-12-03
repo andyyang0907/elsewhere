@@ -58,6 +58,8 @@ class _KnowledgeScaffold extends StatelessWidget {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(
         statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
         systemNavigationBarColor: AppColors.mistWhite,
         systemNavigationBarIconBrightness: Brightness.dark,
       ),

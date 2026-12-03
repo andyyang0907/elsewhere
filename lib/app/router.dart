@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -55,66 +56,33 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/ai-settings',
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, state) => CustomTransitionPage(
+      pageBuilder: (_, state) => CupertinoPage(
         key: state.pageKey,
         child: const AiSettingsPage(),
-        transitionDuration: const Duration(milliseconds: 240),
-        transitionsBuilder: (_, animation, __, child) =>
-            FadeTransition(opacity: animation, child: child),
       ),
     ),
     GoRoute(
       path: '/knowledge/:id',
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, state) => CustomTransitionPage(
+      pageBuilder: (_, state) => CupertinoPage(
         key: state.pageKey,
         child: KnowledgePage(knowledgeId: state.pathParameters['id']!),
-        transitionDuration: const Duration(milliseconds: 280),
-        reverseTransitionDuration: const Duration(milliseconds: 220),
-        transitionsBuilder: (_, animation, __, child) {
-          return FadeTransition(
-            opacity: animation,
-            child: ScaleTransition(
-              scale: Tween<double>(begin: 0.985, end: 1)
-                  .chain(CurveTween(curve: Curves.easeOutCubic))
-                  .animate(animation),
-              child: child,
-            ),
-          );
-        },
       ),
     ),
     GoRoute(
       path: '/challenge/:id',
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, state) => CustomTransitionPage(
+      pageBuilder: (_, state) => CupertinoPage(
         key: state.pageKey,
         child: ChallengePage(knowledgeId: state.pathParameters['id']!),
-        transitionDuration: const Duration(milliseconds: 260),
-        transitionsBuilder: (_, animation, __, child) {
-          return FadeTransition(
-            opacity: animation,
-            child: SlideTransition(
-              position: Tween<Offset>(
-                      begin: const Offset(0, 0.04), end: Offset.zero)
-                  .chain(CurveTween(curve: Curves.easeOutCubic))
-                  .animate(animation),
-              child: child,
-            ),
-          );
-        },
       ),
     ),
     GoRoute(
       path: '/reward/:id',
       parentNavigatorKey: rootNavigatorKey,
-      pageBuilder: (_, state) => CustomTransitionPage(
+      pageBuilder: (_, state) => CupertinoPage(
         key: state.pageKey,
         child: RewardPage(knowledgeId: state.pathParameters['id']!),
-        transitionDuration: const Duration(milliseconds: 320),
-        transitionsBuilder: (_, animation, __, child) {
-          return FadeTransition(opacity: animation, child: child);
-        },
       ),
     ),
   ],

@@ -2,7 +2,7 @@ import '../models/knowledge.dart';
 
 /// 本地示例知识数据。
 /// 图片使用 Unsplash 固定图片 ID（可按 URL 溯源），并由 fit 参数裁剪到需要尺寸。
-/// 每篇文章 3 节、6–8 段，足够建立对一个领域的初步认识。
+/// 每篇文章 2–3 节、4–8 段，覆盖 12 个领域。
 const List<Knowledge> sampleKnowledge = [
   Knowledge(
     id: 'space-invisible-architecture',
@@ -368,6 +368,313 @@ const List<Knowledge> sampleKnowledge = [
           'Cervantes kills himself mid-book',
         ],
         correctIndex: 1,
+      ),
+    ],
+  ),
+  Knowledge(
+    id: 'philosophy-stoicism',
+    title: 'The Philosophy Built for Bad Days',
+    subtitle: 'Stoicism, Marcus Aurelius, and the discipline of paying attention.',
+    domain: KnowledgeDomain.philosophy,
+    coverImageUrl:
+        'https://images.unsplash.com/photo-1499209974431-9dddcece7f88?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl:
+        'https://images.unsplash.com/photo-1474418397713-7ede21d49118?auto=format&fit=crop&w=1200&q=80',
+    didYouKnow:
+        'Marcus Aurelius wrote his "Meditations" as private notes to himself — never intended for publication. It is one of the most personal books ever written by a head of state.',
+    body: [
+      ArticleSection(
+        heading: 'A school for hard days',
+        paragraphs: [
+          'Stoicism began in Athens around 300 BCE, founded by Zeno of Citium, a merchant who lost his cargo in a shipwreck and turned to philosophy. Its central claim was not that life is easy, but that our suffering comes less from events than from the judgments we make about them.',
+          'The Stoics divided the world into two categories: what is up to us and what is not. Our opinions, intentions, and responses are up to us. Other people, the weather, the economy, and our own bodies mostly are not. Most human misery, they argued, comes from treating the second category as if it belonged to the first.',
+          'This is not passivity. The Stoic still acts, often with more energy than anyone else, because they are not wasting effort on things they cannot change. The serenity is a byproduct of accurate attention, not resignation.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'What you actually control',
+        paragraphs: [
+          'Marcus Aurelius ruled Rome during plague, war, and betrayal. His private notebook, now called the Meditations, is full of reminders to himself: that fame is short, that anger is a kind of self-harm, that the obstacle in front of you can become the path. He wrote the same lessons over and over because he kept forgetting them.',
+          'Modern Stoicism has become a productivity trend, but the original practice is closer to training. You rehearse adversity before it arrives. You notice the gap between an event and your reaction. You ask what virtue would look like in this specific moment.',
+          'The promise is modest and durable: not a life without pain, but a life less ruled by fear of it.',
+        ],
+      ),
+    ],
+    challenges: [
+      ChallengeQuestion(
+        question: 'According to Stoicism, what is the main source of suffering?',
+        options: [
+          'External events',
+          'Our judgments about events',
+          'Bad luck',
+          'Other people',
+        ],
+        correctIndex: 1,
+      ),
+      ChallengeQuestion(
+        question: 'What did Marcus Aurelius intend the Meditations to be?',
+        options: [
+          'A public manifesto',
+          'Private notes to himself',
+          'A history of Rome',
+          'A legal code',
+        ],
+        correctIndex: 1,
+      ),
+    ],
+  ),
+  Knowledge(
+    id: 'psychology-reconstructive-memory',
+    title: 'The Memory You Rewrite Every Time',
+    subtitle: 'Why remembering is closer to telling a story than replaying a tape.',
+    domain: KnowledgeDomain.psychology,
+    coverImageUrl:
+        'https://images.unsplash.com/photo-1507413245164-6160d8298b31?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl:
+        'https://images.unsplash.com/photo-1493836512294-502baa1986e2?auto=format&fit=crop&w=1200&q=80',
+    didYouKnow:
+        'In experiments by Elizabeth Loftus, simply changing one word in a question — "smashed" versus "hit" — shifted people\'s estimates of a car\'s speed, and later their memory of broken glass that was never there.',
+    body: [
+      ArticleSection(
+        heading: 'Not a recording',
+        paragraphs: [
+          'We feel as if memory works like a video archive: an event happens, gets stored, and is played back later. Decades of research tell a different story. Every time you recall something, your brain reconstructs it from fragments, expectations, and context — and then re-saves that reconstruction.',
+          'This is efficient. It lets us generalize, imagine the future, and update old knowledge. But it also means memories are editable. Details can be added, merged, or quietly replaced by suggestions from other people, from photographs, or even from the way a question is phrased.',
+          'The reconstructed version can feel just as vivid as the original. Confidence is not a reliable signal. People can be entirely certain of a memory that is demonstrably false.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'The cost of confidence',
+        paragraphs: [
+          'Eyewitness testimony is the classic case. Studies of wrongful convictions have found that mistaken eyewitness identification contributed to a large share of cases later overturned by DNA evidence. The witness was not lying. They were reconstructing, under stress, with suggestive cues.',
+          'In the lab, researchers can implant memories of events that never happened — being lost in a mall as a child, taking a hot air balloon ride — by combining plausible details with social pressure. Many participants later recall the event with sensory detail and emotional weight.',
+          'The lesson is not that memory is useless. It is that memory is a skill for surviving the present, not a court record of the past. Treating it as evidence requires humility, corroboration, and an awareness of how easily the story can be rewritten.',
+        ],
+      ),
+    ],
+    challenges: [
+      ChallengeQuestion(
+        question: 'How does memory work, according to modern research?',
+        options: [
+          'It plays back stored recordings',
+          'It reconstructs memories each time',
+          'It stores exact images',
+          'It only stores facts',
+        ],
+        correctIndex: 1,
+      ),
+      ChallengeQuestion(
+        question: 'What did Loftus\'s wording experiments change?',
+        options: [
+          'The Family, not individual words',
+          'Speed estimates and later memories',
+          'The time of day',
+          'The number of cars',
+        ],
+        correctIndex: 1,
+      ),
+    ],
+  ),
+  Knowledge(
+    id: 'technology-arpanet',
+    title: 'The Network Designed to Survive',
+    subtitle: 'How a Cold War experiment became the shape of the internet.',
+    domain: KnowledgeDomain.technology,
+    coverImageUrl:
+        'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl:
+        'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80',
+    didYouKnow:
+        'The first message sent over ARPANET, in 1969, was supposed to be "LOGIN". The system crashed after "LO".',
+    body: [
+      ArticleSection(
+        heading: 'A cold war idea',
+        paragraphs: [
+          'In the late 1960s, the U.S. military wanted a communications system that could keep working after a nuclear strike. The RAND Corporation proposed a network with no central hub: messages would be broken into packets, each packet could take any available route, and the network would reassemble them at the destination.',
+          'This was a radical idea. Telephone networks at the time were circuit-switched: a call reserved a continuous path for its entire duration. If that path failed, the call dropped. Packet switching made the network decentralized by design — no single point of failure, no central authority controlling every conversation.',
+          'The first four nodes of ARPANET went online in 1969: UCLA, Stanford, UC Santa Barbara, and the University of Utah. The system was built for research, not war, but the architecture carried its origin story: resilience through distribution.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'Why it scaled',
+        paragraphs: [
+          'What made the internet grow was not just the technology but the decision to keep it open. In the 1980s, ARPANET adopted TCP/IP, a set of rules that let different networks interconnect without sharing a single design. Anyone could build a network, and as long as they spoke the protocol, they could join.',
+          'The World Wide Web, created by Tim Berners-Lee at CERN in 1989, added a layer of linked documents on top. It was deliberately released royalty-free. That choice — not any technical superiority — is why the web became the face of the internet rather than one of many competing systems.',
+          'The result is a network that no one owns and everyone depends on. It is remarkably resilient and remarkably difficult to govern, for exactly the same reason: the design that made it survive also made it hard to control.',
+        ],
+      ),
+    ],
+    challenges: [
+      ChallengeQuestion(
+        question: 'What does packet switching mean?',
+        options: [
+          'Calls reserve a single path',
+          'Messages are split and routed independently',
+          'Data is stored centrally',
+          'Only two computers can connect',
+        ],
+        correctIndex: 1,
+      ),
+      ChallengeQuestion(
+        question: 'Why did the web spread so widely?',
+        options: [
+          'It was patented and sold',
+          'It was released royalty-free and open',
+          'It required special hardware',
+          'It only worked on ARPANET',
+        ],
+        correctIndex: 1,
+      ),
+    ],
+  ),
+  Knowledge(
+    id: 'music-octave',
+    title: 'Why an Octave Sounds Like Home',
+    subtitle: 'The physics of harmony, and the compromise every piano makes.',
+    domain: KnowledgeDomain.music,
+    coverImageUrl:
+        'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl:
+        'https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=1200&q=80',
+    didYouKnow:
+        'A piano cannot be perfectly in tune in every key. Equal temperament deliberately detunes every interval by a tiny amount so that no key sounds worse than another.',
+    body: [
+      ArticleSection(
+        heading: 'The physics of consonance',
+        paragraphs: [
+          'When you double a frequency, you get an octave. A string vibrating at 220 Hz and another at 440 Hz sound almost like the same note — one higher, one lower, but sharing an identity. This is true in every musical culture we know of, and it is rooted in physics: the two waveforms line up twice as often as they mismatch.',
+          'Other simple ratios produce other consonant intervals. A perfect fifth is a 3:2 ratio; a perfect fourth is 4:3. These ratios appear in the harmonic series, the stack of overtones produced by any single vibrating object. Harmony, in this sense, is not a cultural invention — it is a consequence of how sound waves combine.',
+          'But the ratios do not all fit together. Stack twelve perfect fifths and you do not land exactly on seven octaves; you overshoot by a small amount known as the Pythagorean comma. The arithmetic refuses to close.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'A compromise we all hear',
+        paragraphs: [
+          'For centuries, musicians tuned keyboards to favor certain keys, accepting that remote keys sounded sour. Then, in the Baroque era, equal temperament spread: divide the octave into twelve equal semitones, each ratio the twelfth root of two. Every key becomes usable, and every interval is slightly impure.',
+          'The compromise is tiny — a few cents per interval — and most listeners cannot hear it in isolation. But it changes the character of harmony. The pure, beating-free fifth of just intonation is replaced by a fifth that shimmers very slightly. We have built an entire musical language on that shimmer.',
+          'When a piano sounds "right" to you, you are hearing a mathematical negotiation — one that prioritizes flexibility over purity, and made modern harmony possible.',
+        ],
+      ),
+    ],
+    challenges: [
+      ChallengeQuestion(
+        question: 'What ratio defines an octave?',
+        options: ['3:2', '2:1', '4:3', '5:4'],
+        correctIndex: 1,
+      ),
+      ChallengeQuestion(
+        question: 'What does equal temperament sacrifice?',
+        options: [
+          'The octave',
+          'Perfect purity of intervals in exchange for usable keys',
+          'The piano keyboard',
+          'Rhythm',
+        ],
+        correctIndex: 1,
+      ),
+    ],
+  ),
+  Knowledge(
+    id: 'architecture-gothic',
+    title: 'Stone That Wanted to Be Light',
+    subtitle: 'How flying buttresses turned walls into windows.',
+    domain: KnowledgeDomain.architecture,
+    coverImageUrl:
+        'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl:
+        'https://images.unsplash.com/photo-1470723710355-95304d8aece4?auto=format&fit=crop&w=1200&q=80',
+    didYouKnow:
+        'Chartres Cathedral has over 170 stained-glass windows covering roughly 2,600 square metres — made possible by an engineering trick that moved the weight of the roof outside the walls.',
+    body: [
+      ArticleSection(
+        heading: 'Building with light',
+        paragraphs: [
+          'Romanesque churches had thick walls, small windows, and heavy stone vaults. The walls carried the weight of the roof, so cutting large openings weakened the structure. Gothic builders in twelfth-century France asked a different question: what if the weight did not have to travel through the wall at all?',
+          'Their answer was the pointed arch, the ribbed vault, and the flying buttress. The pointed arch directs force more steeply downward; the ribbed vault concentrates loads onto a few stone ribs; the flying buttress carries the outward thrust of the vault over the side aisles to external piers.',
+          'With the load path moved outside, the wall itself could become a frame. Builders filled it with stained glass. The result was not just brighter interiors but a new theology of space: stone dissolved into coloured light.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'The engineering behind the miracle',
+        paragraphs: [
+          'Gothic cathedrals were built without structural calculus, using rules of thumb passed between workshops. Mistakes were common and sometimes catastrophic: Beauvais Cathedral\'s vault collapsed in 1284, and its tower later fell. The style was an empirical experiment conducted at enormous scale.',
+          'The flying buttress is often described as a medieval invention, but its logic is modern: separate the structural system from the enclosure. Steel frames and glass curtain walls in the twentieth century repeat the same move — let the skeleton carry the load, let the skin do something else.',
+          'Stand inside Chartres or Sainte-Chapelle and the effect is still overwhelming: not darkness and shelter, but a structure that seems to have given up its mass in order to hold light.',
+        ],
+      ),
+    ],
+    challenges: [
+      ChallengeQuestion(
+        question: 'What did the flying buttress do?',
+        options: [
+          'Supported the roof from inside',
+          'Carried vault thrust outward to piers',
+          'Decorated the façade',
+          'Held the stained glass',
+        ],
+        correctIndex: 1,
+      ),
+      ChallengeQuestion(
+        question: 'What modern idea does the Gothic structure anticipate?',
+        options: [
+          'Separating structure from enclosure',
+          'Using only wood',
+          'Building underground',
+          'Avoiding glass',
+        ],
+        correctIndex: 0,
+      ),
+    ],
+  ),
+  Knowledge(
+    id: 'medicine-anesthesia',
+    title: 'The Century Without Pain',
+    subtitle: 'The 1846 demonstration that changed what surgery could be.',
+    domain: KnowledgeDomain.medicine,
+    coverImageUrl:
+        'https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80',
+    heroImageUrl:
+        'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?auto=format&fit=crop&w=1200&q=80',
+    didYouKnow:
+        'Before anesthesia, surgeons prided themselves on speed. Robert Liston reportedly amputated a leg in under three minutes — and once accidentally killed three people, including himself, in one operation.',
+    body: [
+      ArticleSection(
+        heading: 'Surgery before anesthesia',
+        paragraphs: [
+          'For most of history, surgery was a last resort measured in seconds. Patients were held down, given alcohol or opium, and operated on as fast as possible. The pain was so severe that many died of shock; others survived the operation only to die of infection. Speed was a form of mercy.',
+          'Nitrous oxide and ether were known in the early nineteenth century, mostly as recreational or chemical curiosities. Dentists began experimenting with them in the 1840s. The idea that a patient could be rendered unconscious and pain-free during surgery was not yet accepted by the medical establishment.',
+          'On 16 October 1846, William Morton demonstrated ether anesthesia at Massachusetts General Hospital. A patient had a tumor removed from his jaw without crying out. The audience, initially skeptical, left convinced. Within months, the technique spread across Europe and America.',
+        ],
+      ),
+      ArticleSection(
+        heading: 'What anesthesia made possible',
+        paragraphs: [
+          'The immediate change was humane: surgery no longer required restraining a conscious person. The deeper change was technical. Once pain was removed, surgeons could take time, explore anatomy, close wounds carefully, and attempt operations that had been impossible because the patient could not remain still.',
+          'Anesthesia also created new risks. Unconscious patients could not protect their airway, and early agents were flammable and imprecise. Modern anesthesiology grew out of the need to manage those risks — monitoring breathing, circulation, and depth of unconsciousness as a specialty in its own right.',
+          'There is a strange asymmetry in how we remember this. The discovery is famous; the daily practice of keeping someone safely unconscious for hours is almost invisible. Yet every modern operation depends on it.',
+        ],
+      ),
+    ],
+    challenges: [
+      ChallengeQuestion(
+        question: 'Why did early surgeons value speed?',
+        options: [
+          'To save money',
+          'Because patients were conscious and in pain',
+          'Because tools were dull',
+          'Because hospitals were small',
+        ],
+        correctIndex: 1,
+      ),
+      ChallengeQuestion(
+        question: 'What did the 1846 ether demonstration prove?',
+        options: [
+          'Surgery could be painless',
+          'Infection was harmless',
+          'Blood loss was avoidable',
+          'Opium was unnecessary',
+        ],
+        correctIndex: 0,
       ),
     ],
   ),

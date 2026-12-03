@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -5,13 +7,13 @@ import 'package:go_router/go_router.dart';
 import '../../../app/theme/app_breakpoints.dart';
 import '../../../app/theme/app_colors.dart';
 import '../../../app/theme/app_radius.dart';
-import '../../../app/theme/app_spacing.dart';
 import '../../../app/theme/app_typography.dart';
+import '../../../data/models/knowledge.dart';
 import '../../../data/repositories/knowledge_repository.dart';
 import '../../../features/profile/presentation/profile_sheet.dart';
-import '../../../data/models/knowledge.dart';
 
-/// Discover 首页：深海蓝沉浸式背景 + 主视觉卡片 + More to Explore 横向列表。
+/// Discover 首页：深海蓝沉浸式背景 + 主视觉卡片 + 无限向下探索流。
+/// 下拉刷新会重新洗牌，每次看到的内容顺序不同。
 class DiscoverPage extends ConsumerStatefulWidget {
   const DiscoverPage({super.key});
 
@@ -21,32 +23,88 @@ class DiscoverPage extends ConsumerStatefulWidget {
 
 class _DiscoverPageState extends ConsumerState<DiscoverPage> {
   late final PageController _pageController;
-  int _currentIndex = 0;
+  late final ScrollController _scrollController;
+  late final List<Knowledge> _pool;
+
+  final List<Knowledge> _feed = [];
+  List<Knowledge> _heroList = [];
+  int _seed = 7;
+  int _heroIndex = 0;
+  bool _loadingMore = false;
 
   @override
   void initState() {
     super.initState();
+    _pool = ref.read(knowledgeListProvider);
     _pageController = PageController(viewportFraction: 0.92);
+    _scrollController = ScrollController()..addListener(_onScroll);
+    _resetFeed();
   }
 
   @override
   void dispose() {
     _pageController.dispose();
+    _scrollController.dispose();
     super.dispose();
+  }
+
+  void _resetFeed() {
+    _heroList = _shuffledBatch(_seed);
+    _feed
+      ..clear()
+      ..addAll(_shuffledBatch(_seed + 3));
+  }
+
+  List<Knowledge> _shuffledBatch(int seed) {
+    final list = List<Knowledge>.from(_pool);
+    list.shuffle(Random(seed));
+    return list;
+  }
+
+  void _onScroll() {
+    if (!_scrollController.hasClients) return;
+    final position = _scrollController.position;
+    if (position.pixels >= position.maxScrollExtent - 600) {
+      _loadMore();
+    }
+  }
+
+  Future<void> _loadMore() async {
+    if (_loadingMore) return;
+    setState(() => _loadingMore = true);
+    await Future<void>.delayed(const Duration(milliseconds: 350));
+    if (!mounted) return;
+    final next = _shuffledBatch(_seed + _feed.length + 1);
+    // 避免与当前最后一条重复
+    if (next.first.id == _feed.last.id && next.length > 1) {
+      next.add(next.removeAt(0));
+    }
+    setState(() {
+      _feed.addAll(next);
+      _loadingMore = false;
+    });
+  }
+
+  Future<void> _refresh() async {
+    // 每次下拉换一组顺序，保证内容不一样
+    _seed = DateTime.now().microsecondsSinceEpoch % 100003;
+    if (_pageController.hasClients) _pageController.jumpToPage(0);
+    setState(() {
+      _heroIndex = 0;
+      _resetFeed();
+    });
+    await Future<void>.delayed(const Duration(milliseconds: 450));
   }
 
   @override
   Widget build(BuildContext context) {
-    final knowledgeList = ref.watch(featuredProvider);
     final hPadding = context.hPadding;
     final topSafe = MediaQuery.of(context).padding.top;
-    final bottomSafe = MediaQuery.of(context).padding.bottom + 64; // bottom nav
 
     return ColoredBox(
       color: AppColors.deepOcean,
       child: Stack(
         children: [
-          // 背景径向渐变光晕（轻微）
           Positioned.fill(
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -61,74 +119,89 @@ class _DiscoverPageState extends ConsumerState<DiscoverPage> {
               ),
             ),
           ),
-          SafeArea(
-            top: false, // 图片延伸到状态栏之下，文字在 SafeArea 内
-            child: ListView(
-              padding: EdgeInsets.only(
-                top: topSafe,
-                bottom: bottomSafe,
-              ),
-              children: [
-                _Header(hPadding: hPadding),
-                SizedBox(height: 28),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: hPadding),
-                  child: const _Greeting(),
-                ),
-                SizedBox(height: 28),
-                SizedBox(
-                  height: 440, // 主卡片高度，配合 viewportFraction 约 4:5
-                  child: PageView.builder(
-                    controller: _pageController,
-                    itemCount: knowledgeList.length,
-                    onPageChanged: (i) {
-                      setState(() => _currentIndex = i);
-                    },
-                    itemBuilder: (context, i) {
-                      final knowledge = knowledgeList[i];
-                      return _FeaturedCard(
-                        knowledge: knowledge,
-                        hPadding: hPadding,
-                      );
-                    },
-                  ),
-                ),
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: hPadding),
-                  child: Row(
+          RefreshIndicator(
+            onRefresh: _refresh,
+            color: AppColors.deepOcean,
+            backgroundColor: Colors.white,
+            displacement: 24,
+            child: ListView.builder(
+              controller: _scrollController,
+              physics: const AlwaysScrollableScrollPhysics(),
+              padding: EdgeInsets.only(top: topSafe + 8, bottom: 96),
+              itemCount: 4 + _feed.length + 1,
+              itemBuilder: (context, index) {
+                if (index == 0) return _Header(hPadding: hPadding);
+                if (index == 1) {
+                  return Padding(
+                    padding: EdgeInsets.fromLTRB(hPadding, 24, hPadding, 0),
+                    child: const _Greeting(),
+                  );
+                }
+                if (index == 2) {
+                  return Column(
                     children: [
-                      Text(
-                        'More to explore',
-                        style: AppTypography.titleLarge(color: Colors.white),
+                      const SizedBox(height: 24),
+                      SizedBox(
+                        height: 420,
+                        child: PageView.builder(
+                          controller: _pageController,
+                          itemCount: _heroList.length,
+                          onPageChanged: (i) =>
+                              setState(() => _heroIndex = i),
+                          itemBuilder: (context, i) => _FeaturedCard(
+                            knowledge: _heroList[i],
+                            hPadding: hPadding,
+                          ),
+                        ),
                       ),
+                      const SizedBox(height: 10),
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: hPadding),
+                        child: Align(
+                          alignment: Alignment.centerRight,
+                          child: Text(
+                            '${_heroIndex + 1} / ${_pool.length}',
+                            style: AppTypography.caption(
+                              color: AppColors.textMutedOnDark,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 18),
                     ],
-                  ),
-                ),
-                SizedBox(height: AppSpacing.md),
-                SizedBox(
-                  height: 180,
-                  child: ListView.separated(
+                  );
+                }
+                if (index == 3) {
+                  return Padding(
                     padding: EdgeInsets.symmetric(horizontal: hPadding),
-                    scrollDirection: Axis.horizontal,
-                    itemCount: knowledgeList.length,
-                    separatorBuilder: (_, __) => SizedBox(width: AppSpacing.sm),
-                    itemBuilder: (_, i) {
-                      final knowledge = knowledgeList[i];
-                      return _MoreCard(knowledge: knowledge);
-                    },
+                    child: Text(
+                      'More to explore',
+                      style: AppTypography.titleLarge(color: Colors.white),
+                    ),
+                  );
+                }
+                final feedIndex = index - 4;
+                if (feedIndex < _feed.length) {
+                  return Padding(
+                    padding: EdgeInsets.fromLTRB(
+                        hPadding, feedIndex == 0 ? 14 : 6, hPadding, 6),
+                    child: _FeedTile(knowledge: _feed[feedIndex]),
+                  );
+                }
+                return const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 28),
+                  child: Center(
+                    child: SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: AppColors.iceBlue,
+                      ),
+                    ),
                   ),
-                ),
-                SizedBox(height: AppSpacing.xxl),
-              ],
-            ),
-          ),
-          // 主卡片序号：右下角浮层
-          Positioned(
-            right: hPadding + 24,
-            top: topSafe + 44 + 28 + 34 + 16 + 28 + 440 - 38,
-            child: Text(
-              '${_currentIndex + 1} / ${knowledgeList.length}',
-              style: AppTypography.labelMedium(color: Colors.white54),
+                );
+              },
             ),
           ),
         ],
@@ -173,11 +246,7 @@ class _Header extends StatelessWidget {
                     color: AppColors.iceBlue.withValues(alpha: 0.35),
                   ),
                 ),
-                child: const Icon(
-                  Icons.person,
-                  color: Colors.white,
-                  size: 22,
-                ),
+                child: const Icon(Icons.person, color: Colors.white, size: 22),
               ),
             ),
           ],
@@ -220,7 +289,6 @@ class _FeaturedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // 卡片左右各 4% 间隙，配合 PageController viewportFraction: 0.92
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: hPadding * 0.25),
       child: GestureDetector(
@@ -250,13 +318,11 @@ class _FeaturedCard extends StatelessWidget {
                         color: Colors.white24, size: 64),
                   ),
                 ),
-                // 底部渐变遮罩
                 const DecoratedBox(
                   decoration: BoxDecoration(gradient: AppColors.bottomScrim),
                 ),
-                // 内容：底部对齐
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 28),
+                  padding: const EdgeInsets.fromLTRB(24, 24, 24, 24),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.end,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -339,38 +405,41 @@ class _ExploreButton extends StatelessWidget {
   }
 }
 
-// ── More to Explore 卡片 ───────────────────────────────────────────────
+// ── 向下探索列表项 ─────────────────────────────────────────────────────
 
-class _MoreCard extends StatelessWidget {
+class _FeedTile extends StatelessWidget {
   final Knowledge knowledge;
-  const _MoreCard({required this.knowledge});
+  const _FeedTile({required this.knowledge});
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => context.push('/knowledge/${knowledge.id}'),
-      child: SizedBox(
-        width: 128,
-        height: 176,
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(AppRadius.medium),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(AppRadius.medium),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.network(
-                  knowledge.coverImageUrl,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => Container(color: AppColors.slateBlue),
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppRadius.medium),
+        onTap: () => context.push('/knowledge/${knowledge.id}'),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(AppRadius.small),
+                child: SizedBox(
+                  width: 92,
+                  height: 118,
+                  child: Image.network(
+                    knowledge.coverImageUrl,
+                    fit: BoxFit.cover,
+                    errorBuilder: (_, __, ___) =>
+                        Container(color: AppColors.slateBlue),
+                  ),
                 ),
-                const DecoratedBox(
-                  decoration: BoxDecoration(gradient: AppColors.bottomScrim),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(12),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: SizedBox(
+                  height: 118,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -378,25 +447,52 @@ class _MoreCard extends StatelessWidget {
                         knowledge.domain.label,
                         style: AppTypography.caption(
                                 color: AppColors.iceBlue)
-                            .copyWith(letterSpacing: 1),
+                            .copyWith(letterSpacing: 1.2),
                       ),
-                      const Spacer(),
+                      const SizedBox(height: 6),
                       Text(
                         knowledge.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
                           color: Colors.white,
-                          fontSize: 13,
+                          fontSize: 16,
                           fontWeight: FontWeight.w700,
-                          height: 1.25,
+                          height: 1.3,
                         ),
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 6),
+                      Expanded(
+                        child: Text(
+                          knowledge.subtitle,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.caption(
+                            color: AppColors.textMutedOnDark,
+                          ).copyWith(height: 1.4),
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Text(
+                            'Explore',
+                            style: AppTypography.caption(
+                              color: Colors.white.withValues(alpha: 0.75),
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          Icon(
+                            Icons.arrow_forward_rounded,
+                            size: 12,
+                            color: Colors.white.withValues(alpha: 0.75),
+                          ),
+                        ],
                       ),
                     ],
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
