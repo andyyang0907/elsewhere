@@ -317,7 +317,7 @@ const List<Knowledge> sampleKnowledge = [
     subtitle:
         'Cervantes, Don Quixote, and the strange birth of the modern self.',
     domain: KnowledgeDomain.literature,
-    coverImageUrl: 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80',
+    coverImageUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Embossed_leather_binding_on_12th_century_manuscript_LCCN2006681054.jpg/1280px-Embossed_leather_binding_on_12th_century_manuscript_LCCN2006681054.jpg',
     heroImageUrl: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80',
     didYouKnow:
         'Don Quixote was published in two parts, ten years apart — and part two is the first example in history of a character reading part one of himself.',
@@ -582,7 +582,7 @@ const List<Knowledge> sampleKnowledge = [
     coverImageUrl:
         'https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=800&q=80',
     heroImageUrl:
-        'https://images.unsplash.com/photo-1470723710355-95304d8aece4?auto=format&fit=crop&w=1200&q=80',
+        'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Chartres_RosetteNord_121_DSC08241.jpg/1280px-Chartres_RosetteNord_121_DSC08241.jpg',
     didYouKnow:
         'Chartres Cathedral has over 170 stained-glass windows covering roughly 2,600 square metres — made possible by an engineering trick that moved the weight of the roof outside the walls.',
     body: [
