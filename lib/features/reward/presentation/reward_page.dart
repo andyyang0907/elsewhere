@@ -247,8 +247,10 @@ class _RewardPageState extends ConsumerState<RewardPage>
 
   /// 使用 RepaintBoundary 离屏渲染 1080×1440 的高清 PNG（3:4 比例）。
   Future<String> _exportCardImage() async {
-    // 在 repaint 之前，先触发一次布局同步
-    await Future.delayed(Duration.zero);
+    // 先把封面图放进缓存，避免导出的卡片里图片是空白。
+    await precacheImage(NetworkImage(_knowledge.coverImageUrl), context);
+    if (!mounted) throw StateError('Page closed');
+    await Future<void>.delayed(Duration.zero);
     final RenderRepaintBoundary? boundary =
         _cardKey.currentContext?.findRenderObject() as RenderRepaintBoundary?;
     if (boundary == null) {

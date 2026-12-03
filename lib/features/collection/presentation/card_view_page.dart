@@ -143,6 +143,11 @@ class _CardViewPageState extends ConsumerState<CardViewPage> {
   Future<void> _share() async {
     setState(() => _sharing = true);
     try {
+      final knowledge = ref
+          .read(knowledgeListProvider)
+          .firstWhere((k) => k.id == widget.knowledgeId);
+      await precacheImage(NetworkImage(knowledge.coverImageUrl), context);
+      if (!mounted) throw StateError('Page closed');
       await Future<void>.delayed(Duration.zero);
       final boundary = _boundaryKey.currentContext?.findRenderObject()
           as RenderRepaintBoundary?;
@@ -155,9 +160,6 @@ class _CardViewPageState extends ConsumerState<CardViewPage> {
         '${dir.path}/elsewhere_${widget.knowledgeId}_${DateTime.now().millisecondsSinceEpoch}.png',
       );
       await file.writeAsBytes(data.buffer.asUint8List());
-      final knowledge = ref
-          .read(knowledgeListProvider)
-          .firstWhere((k) => k.id == widget.knowledgeId);
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path)],
