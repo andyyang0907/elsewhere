@@ -47,7 +47,13 @@
 - **Android**：从 [Releases](https://github.com/andyyang0907/elsewhere/releases/latest) 下载 `elsewhere.apk` 安装。
 - **iOS**：没有 App Store 开发者账号，暂未上架；可以克隆仓库后用 Xcode 自行构建安装。
 
-Android APK 使用 Flutter 默认测试签名，仅用于体验，不适合上架或长期分发。安装时如提示「未知来源」，允许当前浏览器/文件管理器安装即可。
+<table>
+<tr><td width="25%" align="center"><img src="screenshots/download_qr.png" width="100%" alt="Android 版下载二维码" /></td></tr>
+</table>
+
+扫码后若微信拦截下载，请点右上角菜单 →「在浏览器打开」，浏览器下载后点击安装（需允许安装未知来源应用）。
+
+Android APK 使用 Flutter 默认测试签名，仅用于体验，不适合上架或长期分发。
 
 ## 功能
 
