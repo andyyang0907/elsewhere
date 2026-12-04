@@ -57,13 +57,13 @@ Android APK 使用 Flutter 默认测试签名，仅用于体验，不适合上�
 
 ## 功能
 
-- **发现**：主视觉卡片轮播 + 向下信息流，24 篇内容在一次会话内不重复；下拉刷新重新洗牌。
-- **阅读**：每篇 3–4 节、约 2–5 分钟，显示阅读时长。
-- **挑战**：每篇 3 道选择题，选错会立刻标出正确答案。
-- **奖励**：完成挑战解锁 3:4 收藏卡片，可保存为 PNG 分享，也可收进收藏。
-- **收藏**：本地持久化，重开 App 仍在。
-- **多语言**：英文、简体中文、Русский、العربية、Español、Français、Bahasa Indonesia、Türkçe、Português、ไทย、Tiếng Việt、हिन्दी；首次启动跟随系统语言，可随时切换；阿拉伯语自动 RTL。
-- **Ask About This**：填写自己的 OpenAI 兼容接口（Base URL / API Key / Model ID）后，可以就当前文章提问；密钥只保存在本机。
+- **发现**：主视觉轮播 + 向下信息流，内容不重复；下拉刷新重新洗牌。
+- **阅读**：每篇 3–4 节，显示预计阅读时长，支持右滑返回。
+- **挑战**：每篇 3 道选择题，答错立即标出正确答案；已通关的文章再次阅读可跳过测试。
+- **奖励**：解锁 3:4 收藏卡片，可离屏渲染成 PNG 分享，也可收进收藏。
+- **收藏与记录**：收藏、通关状态、语言、AI 配置均保存在本机。
+- **多语言**：12 种界面语言（含阿拉伯语 RTL），首次启动跟随系统语言。
+- **设计说明**：界面按已提交的 A4 手绘设计稿实现，未擅自改动信息架构。
 
 ## 多语言
 
@@ -90,7 +90,7 @@ Android APK 使用 Flutter 默认测试签名，仅用于体验，不适合上�
 |:--|:--|:--|
 | 页面 | `lib/features/` | Discover / 阅读 / Challenge / Reward / Collection / Profile |
 | 状态 | `lib/data/repositories/`（Riverpod） | 收藏、挑战完成状态、AI 设置、界面语言 |
-| 内容 | `lib/data/datasources/` | 24 篇本地知识文章 + 题目 |
+| 内容 | `lib/data/datasources/` | 本地知识文章 + 题目 |
 | 路由 | `lib/app/router.dart` | go_router，详情页使用 Cupertino 转场，支持右滑返回 |
 | 本地存储 | `shared_preferences` | 收藏、已读挑战、语言、AI 配置 |
 | 分享 | `share_plus` + `RepaintBoundary` | 把收藏卡片离屏渲染成 PNG 后分享 |
@@ -131,7 +131,7 @@ lib/
 │   └── services/                 OpenAI 兼容客户端
 ├── data/
 │   ├── models/knowledge.dart     文章 / 题目 / 领域模型
-│   ├── datasources/              24 篇本地内容
+│   ├── datasources/              本地内容
 │   └── repositories/             收藏、AI 设置
 └── features/
     ├── discover/                 发现首页
