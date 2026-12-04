@@ -44,7 +44,7 @@
 
 ## 下载安装
 
-- **Android**：从 [Releases](https://github.com/andyyang0907/elsewhere/releases/latest) 下载 `elsewhere.apk` 安装。
+- **Android**：从 [Releases](https://github.com/andyyang0907/flutter-final-20251910076-yangyuanjiang/releases/latest) 下载 `elsewhere.apk` 安装。
 - **iOS**：没有 App Store 开发者账号，暂未上架；可以克隆仓库后用 Xcode 自行构建安装。
 
 <table>
