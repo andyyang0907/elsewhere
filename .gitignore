@@ -27,3 +27,6 @@ analysis_options.user.yaml
 # 原始截图（已整理进 screenshots/）
 /iPhone 截图/
 /andriod 截图/
+
+# 期末报告（含个人信息，只在本地/雨课堂提交）
+/report/
