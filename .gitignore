@@ -30,3 +30,6 @@ analysis_options.user.yaml
 
 # 期末报告（含个人信息，只在本地/雨课堂提交）
 /report/
+
+# 真机照片（只放报告，不上 GitHub）
+/真机照片/
